@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="titulo-pg">
+  <div><a href="{{ url_for('index') }}" class="mut" style="text-decoration:none">← Painel 面板</a>
+    <h1>Termos de recebimento<span class="zh">收货确认单</span></h1>
+    <p class="mut">Comprovante em PDF para o destinatário conferir o material, assinar e devolver. Sai com remetente, destinatário, rastreio e os itens do envio.<br>
+      PDF 确认单：收件人核对物料、签字并寄回。包含寄件人、收件人、快递单号和包裹物品。</p></div>
+</div>
+
+<form class="card row" method="get" style="align-items:flex-end;gap:10px">
+  <label style="flex:2 1 220px"><small class="mut">Buscar<span class="zh">搜索</span></small>
+    <input name="q" value="{{ a.get('q', '') }}" placeholder="Rastreio, destinatário, item ou loja 单号、收件人、物品或门店"></label>
+  <label style="flex:0 1 110px"><small class="mut">Estado<span class="zh">州</span></small>
+    <select name="uf"><option value="">Todos 全部</option>
+      {% for u in ufs %}<option {{ 'selected' if a.get('uf') == u }}>{{ u }}</option>{% endfor %}</select></label>
+  <label style="flex:0 1 170px"><small class="mut">Mês de envio<span class="zh">寄出月份</span></small>
+    <input type="month" name="mes" value="{{ a.get('mes', '') }}"></label>
+  <button style="flex:0 0 auto">Filtrar 筛选</button>
+  {% if a %}<a href="{{ url_for('termos') }}" class="mut" style="flex:0 0 auto;align-self:center">Limpar 清除</a>{% endif %}
+</form>
+
+<form class="card" method="get" action="{{ url_for('termos_varios') }}">
+  {% for k in ('q', 'uf', 'mes') %}{% if a.get(k) %}<input type="hidden" name="{{ k }}" value="{{ a.get(k) }}">{% endif %}{% endfor %}
+  <div class="cab" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <b>{{ lista | length }} envio(s)<span class="zh">个包裹</span></b>
+    <button class="btn sec" style="padding:6px 12px;font-size:13px">Baixar selecionados em um PDF só 合并下载所选</button>
+  </div>
+  <table>
+    <thead><tr><th style="width:30px"><input type="checkbox" onclick="document.querySelectorAll('.sel').forEach(c => c.checked = this.checked)"></th>
+      <th>Envio<span class="zh">寄出</span></th><th>Destinatário<span class="zh">收件人</span></th><th>Itens<span class="zh">物品</span></th><th>Situação<span class="zh">状态</span></th><th style="width:170px"></th></tr></thead>
+    {% for e in lista %}
+    <tr><td><input type="checkbox" class="sel" name="c" value="{{ e.codigo }}"></td>
+      <td><a href="{{ url_for('objeto', codigo=e.codigo) }}"><b>{{ e.codigo }}</b></a><div class="mut" style="font-size:12px">{{ (e.postado_em or e.data_postagem or e.criado_em) | dt }}</div></td>
+      <td>{{ e.destinatario }}<div class="mut" style="font-size:12px">{{ e.cidade_destino or '' }}{% if e.uf_destino %} / {{ e.uf_destino }}{% endif %}</div></td>
+      <td style="font-size:13px">{% for q, d, v in itens_do_envio(e) %}<div>{% if q %}<b>{{ q }}×</b> {% endif %}{{ d }}</div>{% endfor %}</td>
+      <td><span class="tag {{ 'ok' if e.entregue else 'info' }}">{{ 'Entregue 已送达' if e.entregue else (e.status or 'Aguardando') }}</span></td>
+      <td style="white-space:nowrap"><a href="{{ url_for('termo_pdf', codigo=e.codigo) }}" target="_blank">Ver 查看</a> ·
+        <a href="{{ url_for('termo_pdf', codigo=e.codigo, baixar=1) }}">Baixar PDF 下载</a></td></tr>
+    {% else %}<tr><td colspan="6" class="empty">Nenhum envio encontrado. 未找到包裹。</td></tr>{% endfor %}
+  </table>
+  <p class="mut" style="font-size:12px">Se nenhum envio estiver marcado, o PDF único sai com todos os envios da lista. 未勾选时将合并下载列表中的全部包裹。</p>
+</form>
+{% endblock %}

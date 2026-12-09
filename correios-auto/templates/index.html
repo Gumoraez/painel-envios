@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% block conteudo %}
+{% set qd = '&fatura=' ~ datas.fatura ~ '&de=' ~ datas.de ~ '&ate=' ~ datas.ate ~ '&uf_destino=' ~ datas.uf_destino ~ '&reg=' ~ (datas.reg | urlencode) %}
+{% set transito = (tot.t or 0) - (tot.e or 0) - (tot.x or 0) %}
+<div class="titulo-pg">
+  <div><h1>Olá, {{ (usuario_atual.nome or usuario_atual.usuario).split(' ')[0] }}</h1>
+    <p class="mut">{% if datas.fatura %}Mostrando a fatura de {{ datas.fatura[5:] }}/{{ datas.fatura[:4] }} · {{ datas.fatura[:4] }}年{{ datas.fatura[5:] }}月账单{% elif datas.de or datas.ate %}Mostrando de {{ datas.de | dt if datas.de else 'o início' }} até {{ datas.ate | dt if datas.ate else 'hoje' }}{% elif eh_admin %}Todos os envios desde 01/12/2025<span class="zh">2025年12月1日以来的全部包裹</span>{% endif %}{% if datas.uf_destino or datas.reg %} · Região 区域: <b>{{ datas.reg.replace(',', ', ') if datas.reg }}{{ ' · ' if datas.reg and datas.uf_destino }}{{ datas.uf_destino }}</b> <a href="?f={{ filtro }}&fatura={{ datas.fatura }}&de={{ datas.de }}&ate={{ datas.ate }}#lista">ver todas 全部</a>{% endif %}</p></div>
+  {% if not eh_admin %}<span class="escopo">Sua região 你的区域: {{ usuario_atual.ufs.replace(',', ', ') }}</span>{% endif %}
+</div>
+
+{% if eh_admin %}<form class="card row" style="align-items:end">
+  <input type="hidden" name="f" value="{{ filtro }}"><input type="hidden" name="uf_destino" value="{{ datas.uf_destino }}"><input type="hidden" name="reg" value="{{ datas.reg }}">
+  {% if eh_admin %}<label><small class="mut">Fatura (mês inteiro)<span class="zh">账单（整月）</span></small><select name="fatura" onchange="this.form.de.value='';this.form.ate.value='';this.form.submit()">
+    <option value="">— escolher 选择 —</option>
+    {% for m in meses_fat %}{% set fm = fat_mes.get(m) %}
+    <option value="{{ m }}" {{ 'selected' if datas.fatura == m }}>{{ m[5:] }}/{{ m[:4] }}{% if eh_admin %} — {{ ('fatura ' ~ fm.fatura ~ ' · ' ~ (fm.valor | brl)) if fm else 'ainda não fechou 未出账' }}{% endif %}</option>{% endfor %}
+  </select></label>
+  <span class="mut" style="flex:0 0 auto;align-self:center">ou 或</span>{% endif %}
+  <label><small class="mut">De<span class="zh">从</span></small><input type="date" name="de" value="{{ datas.de }}" onchange="if(this.form.fatura)this.form.fatura.value=''"></label>
+  <label><small class="mut">Até<span class="zh">到</span></small><input type="date" name="ate" value="{{ datas.ate }}" onchange="if(this.form.fatura)this.form.fatura.value=''"></label>
+  <button style="flex:0 0 auto;white-space:nowrap">Filtrar 筛选</button>
+  {% if datas.fatura or datas.de or datas.ate %}<a href="?f={{ filtro }}&uf_destino={{ datas.uf_destino }}&reg={{ datas.reg | urlencode }}" style="flex:0 0 auto;white-space:nowrap;align-self:center">limpar 清除</a>{% endif %}
+</form>{% endif %}
+
+<div class="grid k4 c3">
+  <a class="card kpi dest" href="?f=todos{{ qd }}#lista" style="text-decoration:none"><small>Total de envios<span class="zh">包裹总数</span></small><strong>{{ tot.t or 0 }}</strong>
+    <div class="sub">{{ tot.e or 0 }} entregues 已签收{% if tot.t %} · {{ ((tot.e or 0) * 100 / tot.t) | round(1) }}%{% endif %}</div></a>
+  <a class="card kpi" href="?f=transito{{ qd }}#lista" style="text-decoration:none;color:inherit"><small>Em trânsito<span class="zh">运输中</span></small><strong>{{ transito }}</strong><div class="sub">a caminho agora 正在途中</div></a>
+  <a class="card kpi" href="?f=parados{{ qd }}#lista" style="text-decoration:none;color:inherit"><small>Parados +{{ dias_parado }} dias<span class="zh">停滞超过 {{ dias_parado }} 天</span></small><strong style="color:var(--err)">{{ tot.p or 0 }}</strong><div class="sub">sem movimentação 无物流更新</div></a>
+  {% if eh_admin %}<div class="card kpi"><small>Frete<span class="zh">运费</span></small><strong style="font-size:22px">{{ (tot.frete or 0) | brl }}</strong>
+    <div class="sub">Sem seguro 不含保险 {{ ((tot.frete or 0) - (tot.seguro or 0)) | brl }} · Seguro 保险 {{ (tot.seguro or 0) | brl }}</div></div>
+  <a class="card kpi" href="{{ url_for('faturas') }}" style="text-decoration:none;color:inherit"><small>Pago em faturas ({{ pagas.n }})<span class="zh">已付账单</span></small><strong style="font-size:22px">{{ pagas.total | brl }}</strong>
+    <div class="sub">Créditos 抵扣 {{ pagas.creditos | brl }} · Multas 罚款 {{ pagas.encargos | brl }}</div></a>
+  <a class="card kpi" href="{{ url_for('faturas') }}" style="text-decoration:none;color:inherit"><small>Faturas em aberto<span class="zh">未付账单</span></small><strong style="font-size:22px">{{ fat_aberto.v | brl if fat_aberto.n else 'Nenhuma 无' }}</strong><div class="sub">{{ 'tudo pago 已全部付清 ' if not fat_aberto.n else 'pague até o vencimento 请在到期前付款' }}</div></a>
+  {% endif %}
+</div>
+
+{% set sem = ['seg 周一','ter 周二','qua 周三','qui 周四','sex 周五','sáb 周六','dom 周日'] %}
+<div class="grid prev2">
+  <div class="card">
+    <div class="cab"><div><b>Previsão de entrega<span class="zh">预计送达</span></b>
+      <div class="mut" style="font-size:12px">Envios a caminho, pela data prevista dos Correios · "costuma" = tempo real dos envios anteriores para o estado<br>在途包裹，按巴西邮政预计日期 · “通常”= 以往发往该州的实际时效</div></div>
+      <span class="pill">{{ no_prazo | length }}</span></div>
+    <div class="plist">
+    {% for i in no_prazo %}{% set e = i.e %}
+      <a class="pitem" href="{{ url_for('objeto', codigo=e.codigo) }}">
+        <div class="pdata"><b>{{ i.prevista.strftime('%d/%m') }}</b><small>{{ sem[i.prevista.weekday()] }}</small></div>
+        <div class="pinfo"><div><b>{{ e.codigo }}</b> <span class="sigp">{{ e.uf_destino or '—' }}</span>
+            <span class="tag {{ 'hoje' if i.faltam == 0 }}">{{ 'hoje 今天' if i.faltam == 0 else ('amanhã 明天' if i.faltam == 1 else 'em ' ~ i.faltam ~ ' dias · ' ~ i.faltam ~ '天后') }}</span></div>
+          <small class="mut">{{ e.material | itens_curto }}{% if i.estimada and i.oficial and i.estimada != i.prevista %} · costuma chegar 通常到达 {{ i.estimada.strftime('%d/%m') }}{% endif %}{% if not i.oficial %} · estimativa pelo histórico 按历史估算{% endif %}</small></div>
+      </a>
+    {% else %}<p class="mut">Nenhum envio a caminho. 没有在途包裹。</p>{% endfor %}
+    </div>
+  </div>
+  <div class="card">
+    <div class="cab"><div><b>Atrasados<span class="zh">已延误</span></b>
+      <div class="mut" style="font-size:12px">Passaram da data prevista e ainda não foram entregues · o contador sobe 1 a cada dia<br>已超过预计日期仍未签收 · 每过一天加 1</div></div>
+      <span class="pill {{ 'err' if atrasados }}">{{ atrasados | length }}</span></div>
+    <div class="plist">
+    {% for i in atrasados %}{% set e = i.e %}
+      <a class="pitem" href="{{ url_for('objeto', codigo=e.codigo) }}">
+        <div class="pdata atr"><b>+{{ i.atraso }}</b><small>{{ 'dia' if i.atraso == 1 else 'dias' }} 天</small></div>
+        <div class="pinfo"><div><b>{{ e.codigo }}</b> <span class="sigp">{{ e.uf_destino or '—' }}</span>
+            <span class="mut" style="font-size:12px">previsto 预计 {{ i.prevista.strftime('%d/%m') }}</span></div>
+          <small class="mut">{{ (e.status or '')[:60] }} {{ e.status | zh_status }}{% if e.local %} · {{ e.local }}{% endif %}</small></div>
+      </a>
+    {% else %}<p class="mut" style="padding:8px 0">Nenhum envio atrasado. 没有延误的包裹。</p>{% endfor %}
+    </div>
+  </div>
+</div>
+
+{% if eh_admin %}<div class="grid graf">
+  <div class="card">
+    {% set vals = por_mes | map(attribute='custo') | list %}
+    {% set maxm = (vals | max) if vals else 1 %}
+    {% set passo = (((maxm or 1) / 4 / 1000) | round(0, 'ceil')) * 1000 %}{% set topo = passo * 4 %}
+    {% set media = ((vals | sum) / (vals | length)) if vals else 0 %}
+    {% set mes_atual = now_mes %}
+    <div class="cab"><b>Frete por mês<span class="zh">每月运费</span></b>
+      <span class="mut">Média 平均 <b style="color:var(--tx)">{{ media | brl }}</b>/mês 每月 · Total 合计 <b style="color:var(--tx)">{{ (vals | sum) | brl }}</b></span></div>
+    {% if por_mes %}
+    <div class="ch">
+      <div class="yax">{% for i in range(4, -1, -1) %}<span>{{ (((passo * i / 1000) | int) ~ ' mil') if i else 'R$ 0' }}</span>{% endfor %}</div>
+      <div class="area">
+        <div class="plot">
+          {% for i in range(5) %}<i class="gl" style="bottom:{{ i * 25 }}%"></i>{% endfor %}
+          <i class="avg" style="bottom:{{ media * 100 / topo }}%"><em>média 平均</em></i>
+          {% for m in por_mes %}
+          <a class="col {{ 'atual' if m.mes == mes_atual }}" href="?fatura={{ m.mes }}#lista" title="{{ m.mes[5:] }}/{{ m.mes[:4] }}: {{ m.n }} envios · {{ m.custo | brl }}">
+            <div class="b {{ 'acima' if (m.custo or 0) > media }}" style="height:{{ [(m.custo or 0) * 100 / topo, 1] | max }}%"><span class="v">{{ ('%.1f' | format((m.custo or 0) / 1000)).replace('.', ',') }}k</span></div>
+          </a>{% endfor %}
+        </div>
+        <div class="xl">{% for m in por_mes %}<span><b>{{ ['','jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][m.mes[5:] | int] }}</b><small>{{ m.n }} env. 件</small></span>{% endfor %}</div>
+      </div>
+    </div>
+    <div class="mut" style="font-size:12px;margin-top:10px">Verde escuro = acima da média · clique num mês para ver os envios dele{% if por_mes[-1].mes == mes_atual %} · mês atual ainda em andamento{% endif %}<br>深绿色 = 高于平均 · 点击月份查看该月包裹{% if por_mes[-1].mes == mes_atual %} · 本月尚未结束{% endif %}</div>
+    {% else %}<p class="mut">Sem dados ainda. 暂无数据。</p>{% endif %}
+  </div>
+  <div class="card">
+    <div class="cab"><b>Situação dos envios<span class="zh">包裹状态</span></b></div>
+    {% set n = (tot.t or 0) or 1 %}
+    {% set pe = (tot.e or 0) * 100 / n %}{% set pt = transito * 100 / n %}{% set px = (tot.x or 0) * 100 / n %}
+    <div class="donut2">
+      <svg viewBox="0 0 42 42">
+        <circle cx="21" cy="21" r="15.915" fill="none" style="stroke:var(--pri3)" stroke-width="5"/>
+        <circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--pri2)" stroke-width="5" stroke-dasharray="{{ pe }} {{ 100 - pe }}" stroke-dashoffset="25"/>
+        <circle cx="21" cy="21" r="15.915" fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="{{ pt }} {{ 100 - pt }}" stroke-dashoffset="{{ 25 - pe }}"/>
+        <circle cx="21" cy="21" r="15.915" fill="none" stroke="#f59e0b" stroke-width="5" stroke-dasharray="{{ px }} {{ 100 - px }}" stroke-dashoffset="{{ 25 - pe - pt }}"/>
+      </svg>
+      <div class="centro"><strong>{{ (pe | round(1) | string).replace('.', ',') }}%</strong><small>entregues 已签收</small></div>
+    </div>
+    <div class="leg2">
+      <a href="?f=entregues{{ qd }}#lista"><i style="background:var(--pri2)"></i>Entregues 已签收<b>{{ tot.e or 0 }}</b></a>
+      <a href="?f=transito{{ qd }}#lista"><i style="background:#38bdf8"></i>Em trânsito 运输中<b>{{ transito }}</b></a>
+      <a href="?f=expirados{{ qd }}#lista"><i style="background:#f59e0b"></i>Devolvidos 已退回<b>{{ tot.x or 0 }}</b></a>
+    </div>
+  </div>
+</div>{% endif %}
+
+{% if eh_admin %}<div class="card">
+  <div class="cab"><div><b>Frete por estado<span class="zh">各州运费</span></b>
+      <div class="mut" style="font-size:12px">Quanto cada estado gastou {% if datas.fatura %}na fatura de {{ datas.fatura[5:] }}/{{ datas.fatura[:4] }}{% elif datas.de or datas.ate %}de {{ datas.de | dt if datas.de else '01/12/2025' }} até {{ datas.ate | dt if datas.ate else 'hoje' }}{% else %}desde 01/12/2025 (somando todos os meses){% endif %} · % = parte do frete total · 各州花费及占总运费比例</div></div>
+    <span class="mut">clique no estado para ver os envios 点击州查看包裹</span></div>
+  {% set maxf = (por_uf[0].frete if por_uf else 1) or 1 %}{% set totf = tot.frete or 1 %}
+  <div class="ufs">
+  {% for u in por_uf %}
+    <a class="uf-row" href="?uf_destino={{ u.uf }}{{ qd }}#lista">
+      <span class="sig">{{ u.uf }}</span>
+      <div class="ufi">
+        <div class="lin"><span><b>{{ u.frete | brl }}</b> <span class="mut">· {{ u.n }} envios 件</span></span><span class="pct">{{ ((u.frete or 0) * 100 / totf) | round(1) }}%</span></div>
+        <div class="bar-bg"><div class="bar" style="width:{{ ((u.frete or 0) * 100 / maxf) | round(1) }}%"></div></div>
+      </div>
+    </a>
+  {% else %}<p class="mut">Sem dados ainda. 暂无数据。</p>{% endfor %}
+  </div>
+</div>{% endif %}
+
+<div class="card" id="lista">
+  <div class="row" style="justify-content:space-between;align-items:center">
+    <div class="tabs" style="flex:0 1 auto">
+      {% for k, nome in [('todos','Todos 全部'),('transito','Em trânsito 运输中'),('atencao','Atenção 需关注'),('parados','Parados 停滞'),('entregues','Entregues 已签收'),('expirados','Devolvidos 已退回')] %}
+        <a href="?f={{ k }}&q={{ busca }}{{ qd }}#lista" class="{{ 'on' if filtro == k }}">{{ nome }}</a>{% endfor %}
+    </div>
+    <a href="{{ url_for('termos') }}" class="btn sec" style="flex:0 0 auto;padding:6px 12px;font-size:13px">Vários termos em um PDF 批量下载确认单</a>
+    <form style="flex:0 1 340px" action="#lista"><input type="hidden" name="f" value="{{ filtro }}">{% for k, v in datas.items() %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}<input name="q" value="{{ busca }}" placeholder="Buscar código, material, destinatário… 搜索单号、物料、收件人"></form>
+  </div>
+  {% if regioes | length > 1 %}{% set marcadas = datas.reg.split(',') %}
+  <form class="chips regioes-filtro" action="#lista" style="margin-top:12px"><input type="hidden" name="f" value="{{ filtro }}"><input type="hidden" name="q" value="{{ busca }}">{% for k in ('fatura', 'de', 'ate') %}<input type="hidden" name="{{ k }}" value="{{ datas[k] }}">{% endfor %}
+    {% for r in regioes %}<label class="chip"><input type="checkbox" name="reg" value="{{ r }}" {{ 'checked' if r in marcadas }} onchange="filtrarRegiao(this.form)"> {{ r }}</label>{% endfor %}
+    {% if datas.reg or datas.uf_destino %}<a href="?f={{ filtro }}&q={{ busca }}&fatura={{ datas.fatura }}&de={{ datas.de }}&ate={{ datas.ate }}#lista" style="align-self:center;margin-left:4px">limpar 清除</a>{% endif %}
+  </form>{% endif %}
+  <script>
+  // troca só o conteúdo da página (sem recarregar nem pular a tela); se der errado, recarrega normal
+  function filtrarRegiao(f) {
+    var url = location.pathname + '?' + new URLSearchParams(new FormData(f)).toString(), y = window.scrollY;
+    f.style.opacity = .55; f.style.pointerEvents = 'none';
+    fetch(url, {credentials: 'same-origin'}).then(function (r) {
+      if (!r.ok || r.redirected) throw 0; return r.text();
+    }).then(function (h) {
+      var novo = new DOMParser().parseFromString(h, 'text/html').querySelector('main');
+      if (!novo) throw 0;
+      document.querySelector('main').replaceWith(novo);
+      history.replaceState(null, '', url);
+      window.scrollTo(0, y);
+    }).catch(function () { location.href = url + '#lista'; });
+  }
+  </script>
+  <table style="margin-top:14px">
+    <thead><tr><th>Postado<span class="zh">寄出日期</span></th><th>Rastreio<span class="zh">单号</span></th><th>Material<span class="zh">物料</span></th><th>Destino<span class="zh">目的地</span></th><th>Status<span class="zh">状态</span></th>{% if eh_admin %}<th>Frete<span class="zh">运费</span></th>{% endif %}</tr></thead>
+    <tbody>
+    {% for e in envios %}
+      {% set st = (e.status or '') | lower %}
+      {% set cor = 'ok' if e.entregue else ('warn' if ('retirada' in st or 'devol' in st or 'remetente' in st or 'ausente' in st or 'não entregue' in st or 'extraviado' in st or 'recusado' in st) else 'info') %}
+      <tr>
+        <td style="white-space:nowrap">{{ ((e.postado_em or e.data_postagem) | dt)[:10] }}</td>
+        <td><a href="{{ url_for('objeto', codigo=e.codigo) }}"><b>{{ e.codigo }}</b></a>
+          {% if e.destinatario %}<div class="mut" style="font-size:12px">{{ e.destinatario }}</div>
+          <a class="termo-pdf" href="{{ url_for('termo_pdf', codigo=e.codigo, baixar=1) }}" title="Termo de recebimento para o destinatário assinar">Termo PDF<span class="zh">收货确认单</span></a>{% endif %}</td>
+        <td style="max-width:320px">{% set its = itens_do_envio(e) %}
+          {% for q, d, v in its %}<div class="it{{ ' cort' if q is none and 'cortado' in d }}">{% if q %}<b>{{ q }}×</b> {% endif %}{{ d }}{% if v %} <span class="mut">· {{ v | brl }}</span>{% endif %}</div>{% endfor %}</td>
+        <td style="white-space:nowrap">{{ e.cidade_destino or '' }}{% if e.cidade_destino %}/{% endif %}<b>{{ e.uf_destino or '—' }}</b></td>
+        <td><span class="tag {{ cor }}">{{ e.status or 'Aguardando' }}{% set zs = e.status | zh_status %}{% if zs %}<span class="zh">{{ zs }}</span>{% endif %}</span>
+          <div class="mut" style="font-size:12px">{{ e.local or '' }}{% if e.ultima_data %} · {{ e.ultima_data | dt }}{% endif %}</div></td>
+        {% if eh_admin %}<td style="white-space:nowrap"><b>{{ e.valor_frete | brl }}</b></td>{% endif %}
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="empty">Nenhum envio aqui. 这里没有包裹。</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if total_lista > envios | length %}
+  {% set args = request.args.to_dict() %}{% if datas.reg %}{% set _ = args.update({'reg': datas.reg}) %}{% endif %}{% set _ = args.update({'n': mostrar + 100}) %}
+  <div style="text-align:center;margin-top:14px">
+    <span class="mut" style="font-size:12px">Mostrando {{ envios | length }} de {{ total_lista }} envios 显示 {{ envios | length }} / {{ total_lista }}</span><br>
+    <a class="btn sec" style="margin-top:8px;text-decoration:none" href="{{ url_for('index', **args) }}#lista">Mostrar mais 100 显示更多</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

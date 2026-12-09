@@ -1,0 +1,119 @@
+﻿{% extends "base.html" %}
+{% block conteudo %}
+{% set loc = 'Matriz (SHATAN)' if inv.local == 'MATRIZ' else inv.local %}
+<div class="card">
+  <div class="cab"><div><b>Inventário #{{ inv.id }} · {{ loc }}</b><span class="zh">盘点</span>
+      <span class="tag {{ 'ok' if inv.status == 'aprovado' else ('warn' if inv.status in ('enviado', 'descartado') else 'info') }}">{{ status_inv[inv.status] }}</span></div>
+    <a href="{{ url_for('inventario') }}">← Inventário 盘点</a></div>
+  <div class="mut" style="font-size:13px">Iniciada por 发起人 {{ inv.criado_por }} em {{ inv.criado_em | dt }}
+    {% if inv.enviado_por %} · enviada por 提交人 {{ inv.enviado_por }} em {{ inv.enviado_em | dt }}{% endif %}
+    {% if inv.decidido_por %} · {{ 'aprovada' if inv.status == 'aprovado' else 'descartada' }} por 审批人 {{ inv.decidido_por }} em {{ inv.decidido_em | dt }}{% endif %}</div>
+  {% if inv.obs %}<div class="flash aviso" style="margin:10px 0 0">Observação 备注: {{ inv.obs }}</div>{% endif %}
+</div>
+
+{% if inv.status == 'aberto' %}
+{# ---------- contagem (às cegas) ---------- #}
+<form method="post" class="card" style="margin-top:16px" action="{{ url_for('inventario_acao', inv_id=inv.id, acao='salvar') }}">
+  <div class="cab"><div><b>Contagem<span class="zh">清点</span></b>
+      <div class="mut" style="font-size:12px">Digite a quantidade que está na prateleira. Deixe em branco o que não contou (fica fora do ajuste). Contou e não tem nenhum? Digite 0. Jogou material fora? Clique em Descartar e informe quanto e o motivo; em “Contado” fica só o que sobrou.<br>
+      请填写货架上的实际数量。未清点的留空（不参与调整）。清点后没有的请填 0。有物料报废请点“报废”填写数量和原因，“实点数量”只填剩下的。</div></div>
+    <span class="pill" id="prog">{{ contados }}/{{ inv.itens | length }}</span></div>
+  <input id="filtro" placeholder="Filtrar a lista… 筛选物料" oninput="filtrar(this.value)" style="margin-bottom:10px">
+  <table class="ct">
+    <thead><tr><th>Material<span class="zh">物料</span></th><th>Nome em chinês<span class="zh">中文名</span></th><th>Categoria<span class="zh">类别</span></th><th style="width:120px">Contado<span class="zh">实点数量</span></th><th style="width:60px"></th></tr></thead>
+    <tbody>
+    {% for it in inv.itens %}
+    <tr data-k="{{ (it.material ~ ' ' ~ it.zh ~ ' ' ~ it.categoria) | lower }}">
+      <td><b>{{ it.material }}</b>{% if it.extra %} <span class="tag info">a mais 额外</span>{% endif %}</td><td>{{ it.zh }}</td><td class="mut" style="font-size:12px">{{ it.categoria }}</td>
+      <td><input type="number" name="c_{{ loop.index0 }}" min="0" step="any" value="{{ '%g' % it.contado if it.contado is not none else '' }}" oninput="prog()"></td>
+      <td><button type="button" class="link lixo {{ 'on' if it.descarte }}" title="Descartar material 报废" onclick="desc(this)">Descartar 报废</button></td></tr>
+    <tr class="dsc" {{ '' if it.descarte else 'hidden' }} data-k="{{ (it.material ~ ' ' ~ it.zh ~ ' ' ~ it.categoria) | lower }}">
+      <td colspan="5"><div class="dsc-box"><b>Descarte 报废</b>
+        <label>Quantidade jogada fora 报废数量 <input type="number" name="d_{{ loop.index0 }}" min="0" step="any" value="{{ '%g' % it.descarte if it.descarte else '' }}"></label>
+        <label style="flex:1">Motivo 原因 <input name="dm_{{ loop.index0 }}" value="{{ it.motivo or '' }}" maxlength="200" placeholder="ex.: quebrado, molhado, vencido · 如：损坏、受潮、过期"></label></div></td></tr>
+    {% endfor %}
+    </tbody>
+    <tbody class="extras"></tbody>
+  </table>
+  <button type="button" class="link add" onclick="extra()">+ material que está na prateleira mas não na lista 添加表格中没有的物料</button>
+  <div class="acoes">
+    <button class="btn sec">Salvar e continuar depois 保存稍后继续</button>
+    <button formaction="{{ url_for('inventario_acao', inv_id=inv.id, acao='enviar') }}">Enviar para aprovação 提交审批</button>
+  </div>
+</form>
+
+{% else %}
+{# ---------- resultado / aprovação ---------- #}
+<form method="post" class="card" style="margin-top:16px" action="{{ url_for('inventario_acao', inv_id=inv.id, acao='aprovar') }}">
+  <div class="cab"><div><b>Diferenças<span class="zh">差异</span></b>
+      <div class="mut" style="font-size:12px">Comparado com a planilha no momento do envio. Positivo = sobrou na prateleira; negativo = faltou. Os descartes já estão descontados aqui e aparecem separados abaixo.<br>与提交时的表格数量对比。正数 = 实物多于表格；负数 = 实物少于表格。报废已单独列在下方。</div></div>
+    <span class="pill {{ 'err' if difs }}">{{ difs | length }}</span></div>
+  <table class="ct">
+    <thead><tr>{% if inv.status == 'enviado' and eh_admin %}<th style="width:28px"></th>{% endif %}<th>Material<span class="zh">物料</span></th><th class="n">Planilha<span class="zh">表格</span></th><th class="n">Contado<span class="zh">实点</span></th><th class="n">Diferença<span class="zh">差异</span></th>{% if inv.status == 'aprovado' %}<th>Ajustado<span class="zh">已调整</span></th>{% endif %}</tr></thead>
+    {% for i in range(inv.itens | length) if inv.itens[i].dif %}{% set it = inv.itens[i] %}
+    <tr>{% if inv.status == 'enviado' and eh_admin %}<td><input type="checkbox" name="aj_{{ i }}" value="1" checked></td>{% endif %}
+      <td><b>{{ it.material }}</b>{% if it.zh %}<div class="mut" style="font-size:12px">{{ it.zh }}</div>{% endif %}</td>
+      <td class="n">{{ '%g' % it.planilha }}</td><td class="n">{{ '%g' % it.contado }}</td>
+      <td class="n {{ 'neg' if it.dif < 0 else 'pos' }}"><b>{{ '%+g' % it.dif }}</b></td>
+      {% if inv.status == 'aprovado' %}<td>{{ 'Sim 是' if it.ajustado else '—' }}</td>{% endif %}</tr>
+    {% else %}<tr><td colspan="6" class="empty">Nenhuma diferença: a prateleira bate com a planilha. 没有差异：实物与表格一致。</td></tr>{% endfor %}
+  </table>
+  {% set ds = inv.itens | selectattr('descarte') | list %}
+  {% if ds %}
+  <div class="cab" style="margin-top:18px"><div><b>Descartes<span class="zh">报废</span></b>
+      <div class="mut" style="font-size:12px">Material jogado fora informado na contagem. 盘点时登记的报废物料。</div></div>
+    <span class="pill err">{{ ds | length }}</span></div>
+  <table class="ct">
+    <thead><tr>{% if inv.status == 'enviado' and eh_admin %}<th style="width:28px"></th>{% endif %}<th>Material<span class="zh">物料</span></th><th class="n">Quantidade<span class="zh">数量</span></th><th>Motivo<span class="zh">原因</span></th>{% if inv.status == 'aprovado' %}<th>Lançado<span class="zh">已录入</span></th>{% endif %}</tr></thead>
+    {% for i in range(inv.itens | length) if inv.itens[i].descarte %}{% set it = inv.itens[i] %}
+    <tr>{% if inv.status == 'enviado' and eh_admin %}<td><input type="checkbox" name="ds_{{ i }}" value="1" checked></td>{% endif %}
+      <td><b>{{ it.material }}</b>{% if it.zh %}<div class="mut" style="font-size:12px">{{ it.zh }}</div>{% endif %}</td>
+      <td class="n neg"><b>-{{ '%g' % it.descarte }}</b></td><td>{{ it.motivo }}</td>
+      {% if inv.status == 'aprovado' %}<td>{{ 'Sim 是' if it.descartado else '—' }}</td>{% endif %}</tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+  {% set nao = inv.itens | selectattr('contado', 'none') | list %}
+  {% if nao %}<p class="mut" style="font-size:12px">{{ nao | length }} material(is) não contado(s) ficaram fora da comparação. {{ nao | length }} 种物料未清点，不参与对比。</p>{% endif %}
+  <details style="margin-top:8px"><summary class="mut" style="cursor:pointer">Ver todos os itens contados 查看全部清点结果</summary>
+    <table class="ct" style="margin-top:8px"><thead><tr><th>Material<span class="zh">物料</span></th><th class="n">Planilha<span class="zh">表格</span></th><th class="n">Contado<span class="zh">实点</span></th><th class="n">Descarte<span class="zh">报废</span></th></tr></thead>
+    {% for it in inv.itens if it.contado is not none %}<tr><td>{{ it.material }}</td><td class="n">{{ '%g' % it.planilha if it.planilha is not none else '—' }}</td><td class="n">{{ '%g' % it.contado }}</td><td class="n">{{ '-%g' % it.descarte if it.descarte else '' }}</td></tr>{% endfor %}
+    </table></details>
+
+  {% if inv.status == 'enviado' %}
+    {% if eh_admin %}
+    <input name="obs" placeholder="Observação (opcional) 备注（可选）" style="margin-top:12px">
+    <div class="acoes">
+      <button>Aprovar ajustes e descartes marcados 审批勾选的调整和报废</button>
+      <button class="btn sec" formaction="{{ url_for('inventario_acao', inv_id=inv.id, acao='devolver') }}">↩ Devolver para recontagem 退回重新清点</button>
+      <button class="btn sec descartar" formaction="{{ url_for('inventario_acao', inv_id=inv.id, acao='descartar') }}">Descartar 作废</button>
+    </div>
+    <p class="mut" style="font-size:12px">Cada ajuste aprovado vira uma linha na aba entrada da planilha (positivo soma, negativo desconta), com “INVENTÁRIO #{{ inv.id }}” na coluna NF/RASTREIO.<br>每项审批的调整会在表格入库页新增一行（正数增加、负数减少），单号列为“INVENTÁRIO #{{ inv.id }}”。</p>
+    {% else %}
+    <div class="flash aviso" style="margin-top:12px">Enviada. Aguardando aprovação do administrador. 已提交，等待管理员审批。</div>
+    {% endif %}
+  {% endif %}
+</form>
+{% endif %}
+
+<style>
+  .ct td.n,.ct th.n{text-align:right;white-space:nowrap} .ct input[type=number]{width:100px}
+  .ct td.neg{color:var(--err);background:var(--errbg)} .ct td.pos{color:var(--ok);background:var(--okbg)}
+  .acoes{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .add{color:var(--pri);margin-top:8px} .descartar{color:var(--err);border-color:var(--err)}
+  .lixo{font-size:12px;color:var(--mut);white-space:nowrap} .lixo.on,.lixo:hover{color:var(--err)}
+  .dsc td{background:var(--errbg)} .dsc-box{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
+  .dsc-box label{display:flex;gap:6px;align-items:center} .dsc-box input[type=number]{width:90px}
+</style>
+<script>
+function prog(){ const ins=[...document.querySelectorAll('.ct input[type=number]')]; const p=document.getElementById('prog');
+  if(p) p.textContent = ins.filter(i=>i.value!=='').length + '/' + ins.length; }
+function filtrar(v){ v=v.toLowerCase(); document.querySelectorAll('.ct tbody tr[data-k]:not(.dsc)').forEach(tr=>{ const esc = v && !tr.dataset.k.includes(v);
+  tr.hidden = esc; const d = tr.nextElementSibling; if (d && d.classList.contains('dsc') && esc) d.hidden = true; }); }
+function desc(b){ const tr=b.closest('tr').nextElementSibling; tr.hidden=!tr.hidden; b.classList.toggle('on', !tr.hidden);
+  if(!tr.hidden) tr.querySelector('input').focus(); }
+function extra(){ const tr=document.createElement('tr');
+  tr.innerHTML='<td colspan="3"><input name="extra_material" placeholder="Material 物料" style="width:100%"></td><td><input type="number" name="extra_qtd" min="0" step="any"></td><td></td>';
+  document.querySelector('.extras').appendChild(tr); tr.querySelector('input').focus(); }
+</script>
+{% endblock %}

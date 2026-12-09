@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="titulo-pg">
+  <div><h1>Notas fiscais<span class="zh">发票</span></h1>
+    <p class="mut">{% if eh_admin %}O painel pega sozinho os XML de NF-e que caem em <code>{{ pasta }}</code>. Quando souber que o material está a caminho, libere a nota para quem vai receber.<br>面板会自动读取下载文件夹里的发票 XML。确认物料已发出后，把发票放行给收货方。{% else %}Notas liberadas para a sua regional. Quando o material chegar, clique em “Chegou, conferir”.<br>这些是放行给你所在分部的发票。物料到达后，请点击“已到货，核对”。{% endif %}</p></div>
+</div>
+<div class="card">
+  <div class="cab"><b>{{ 'Aguardando liberação' if eh_admin else 'Material a caminho' }}<span class="zh">{{ '待放行' if eh_admin else '物料在途' }}</span></b></div>
+  {% if eh_admin %}
+  <form method="post" action="{{ url_for('notas_importar') }}" enctype="multipart/form-data" class="drop" id="drop">
+    <label><b>Enviar XML de nota fiscal 上传发票 XML</b> <span class="mut">(clique ou arraste aqui, pode ser mais de um · 点击或拖到这里，可多选)</span>
+      <input type="file" name="xml" accept=".xml" multiple hidden onchange="this.form.submit()"></label>
+  </form>
+  {% endif %}
+  {% for n in abertas %}
+  <div class="nf">
+    <a href="{{ url_for('nota', chave=n.chave) }}" class="nf-info">
+      <b>NF {{ n.numero }}</b> <span class="mut">série {{ n.serie }}</span>
+      <span class="tag {{ 'warn' if n.status == 'pendente' else 'info' }}">{{ status_nf[n.status] }}{% if n.status == 'liberada' %} → {{ 'Matriz 总部' if n.destino == 'MATRIZ' else n.destino }}{% endif %}</span>
+      {% if n.status == 'pendente' and n.uf_sugerida %}<span class="tag info">nota menciona 发票提到 {{ n.uf_sugerida }}</span>{% endif %}
+      <div class="mut" style="font-size:12px">{{ n.emitente }} · emitida em 开票于 {{ n.emissao | dt }} · {{ n.itens | length }} item(ns) 项{% if eh_admin %} · {{ n.valor | brl }}{% endif %}
+        {% if n.status == 'liberada' %} · liberada por 放行人 {{ n.decidido_por }} em {{ n.decidido_em | dt }}{% endif %}</div>
+    </a>
+    {% if n.status == 'pendente' %}<a class="btn" href="{{ url_for('nota', chave=n.chave) }}">Conferir e liberar 核对并放行 →</a>
+    {% else %}<form method="post" action="{{ url_for('nota_chegou', chave=n.chave) }}" style="flex:0 0 auto">
+      <button>Chegou, conferir 已到货，核对</button></form>{% endif %}
+  </div>
+  {% else %}
+  <p class="mut" style="text-align:center;padding:20px">Nenhuma nota {{ 'esperando liberação' if eh_admin else 'a caminho' }}. {{ '没有待放行的发票。' if eh_admin else '没有在途的发票。' }}</p>
+  {% endfor %}
+</div>
+
+{% if historico %}
+<div class="card" style="margin-top:16px">
+  <div class="cab"><b>Histórico<span class="zh">记录</span></b><span class="mut">últimas 50 最近50条</span></div>
+  <table>
+    <thead><tr><th>NF<span class="zh">发票号</span></th><th>Emitente<span class="zh">开票方</span></th><th>Emissão<span class="zh">开票日期</span></th><th>Situação<span class="zh">状态</span></th><th>Destino<span class="zh">目的地</span></th><th>Itens<span class="zh">物品</span></th></tr></thead>
+    {% for n in historico %}
+    <tr><td style="white-space:nowrap"><a href="{{ url_for('nota', chave=n.chave) }}"><b>NF {{ n.numero }}</b></a></td><td>{{ n.emitente }}</td><td>{{ n.emissao | dt }}</td>
+      <td><span class="tag {{ 'ok' if n.status == 'lancada' else ('info' if n.status == 'em_conferencia' else 'warn') }}">{{ status_nf[n.status] }}</span></td>
+      <td>{{ ('Matriz 总部' if n.destino == 'MATRIZ' else n.destino) if n.destino else '—' }}</td>
+      <td style="font-size:12px">{% for it in n.itens if it.qtd_lancada %}<div>{{ '%g' % it.qtd_lancada }}× {{ it.nome }}</div>{% endfor %}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+<style>
+  .drop{display:block;border:2px dashed var(--pri);border-radius:12px;padding:18px;text-align:center;cursor:pointer;background:var(--pri3);margin-bottom:12px}
+  .drop label{cursor:pointer;display:block} .drop.on{filter:brightness(.95)}
+  .nf{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--bd,#e3ebe7);border-radius:12px;padding:12px 14px;margin-top:10px}
+  .nf:hover{background:#f7faf8} .nf-info{color:inherit;text-decoration:none;flex:1} .nf .btn,.nf button{white-space:nowrap}
+</style>
+{% if eh_admin %}
+<script>
+const dz = document.getElementById('drop'), inp = dz.querySelector('input');
+['dragenter','dragover'].forEach(e => dz.addEventListener(e, ev => { ev.preventDefault(); dz.classList.add('on'); }));
+['dragleave','drop'].forEach(e => dz.addEventListener(e, ev => { ev.preventDefault(); dz.classList.remove('on'); }));
+dz.addEventListener('drop', ev => { inp.files = ev.dataTransfer.files; if (inp.files.length) dz.submit(); });
+</script>
+{% endif %}
+{% endblock %}

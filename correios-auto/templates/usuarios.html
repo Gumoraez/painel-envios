@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="titulo-pg"><h1>Usuários<span class="zh">用户</span></h1><p class="mut">Dê acesso a outras pessoas. Usuário regional só vê os envios dos estados liberados — não vê faturas nem sincronização.<br>为其他人开通权限。分部用户只能看到被授权州的包裹，看不到账单和同步功能。</p></div>
+
+{% if link_gerado %}
+<div class="card" style="border:2px solid var(--pri)">
+  <b>Link de senha nova para {{ link_gerado.nome }}<span class="zh">新密码链接</span></b>
+  <p class="mut" style="margin:4px 0 10px">Copie e mande para a pessoa (WhatsApp, Feishu…). Vale por 24 horas e só funciona uma vez. Ele não aparece de novo: se perder, gere outro.<br>请复制并发送给对方。24 小时内有效，仅可使用一次；关闭后不再显示，如丢失请重新生成。</p>
+  <div style="display:flex;gap:8px"><input id="link-senha" readonly value="{{ link_gerado.link }}" style="flex:1" onclick="this.select()">
+    <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('link-senha').value);this.textContent='Copiado 已复制'">Copiar 复制</button></div>
+</div>
+{% endif %}
+
+{% if senhas %}
+<div class="card" style="border:2px solid var(--pri)">
+  <b>Pedidos de senha nova<span class="zh">重置密码申请</span></b>
+  <p class="mut" style="margin:4px 0 12px">Pessoas que clicaram em "Esqueci a senha". Gere o link e mande para elas.<br>点击了“忘记密码”的人员。请生成链接并发给他们。</p>
+  <table>
+    <thead><tr><th>Nome<span class="zh">姓名</span></th><th>E-mail / usuário<span class="zh">邮箱/用户名</span></th><th>Pedido em<span class="zh">申请时间</span></th><th></th></tr></thead>
+    {% for s in senhas %}
+    <tr><td><b>{{ s.nome }}</b></td><td>{{ s.email or s.usuario }}</td><td>{{ s.pediu_senha | dt }}</td>
+      <td><form method="post" action="{{ url_for('usuarios.link_senha', uid=s.id) }}"><button>Gerar link 生成链接</button></form></td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{% if pedidos %}
+<div class="card" style="border:2px solid var(--pri)">
+  <b>Pedidos de acesso<span class="zh">访问申请</span></b>
+  <p class="mut" style="margin:4px 0 12px">Pessoas que criaram conta pela tela de login. Confira a região e aprove, ou recuse.<br>通过登录页注册的人员。请确认区域后批准或拒绝。</p>
+  <table>
+    <thead><tr><th>Nome<span class="zh">姓名</span></th><th>E-mail<span class="zh">邮箱</span></th><th>Pedido em<span class="zh">申请时间</span></th><th>Região<span class="zh">区域</span></th><th></th></tr></thead>
+    {% for p in pedidos %}
+    <tr>
+      <td><b>{{ p.nome }}</b></td><td>{{ p.email or p.usuario }}</td><td>{{ p.criado_em | dt if p.criado_em else '' }}</td>
+      <td><form method="post" action="{{ url_for('usuarios.aprovar', uid=p.id) }}" id="ap{{ p.id }}" style="display:flex;flex-wrap:wrap;gap:4px">
+        {% for r in regioes %}<label class="chip"><input type="checkbox" name="regiao" value="{{ r }}" {{ 'checked' if r == p.regiao_pedida }}> {{ r }}</label>{% endfor %}</form></td>
+      <td style="white-space:nowrap">
+        <button form="ap{{ p.id }}">Aprovar 批准</button>
+        <form method="post" action="{{ url_for('usuarios.excluir', uid=p.id) }}" style="display:inline"><input type="hidden" name="recusar" value="1"><button class="link">recusar 拒绝</button></form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+<div class="card">
+  <b id="form-titulo">Novo usuário 新用户</b>
+  <form method="post" action="{{ url_for('usuarios.salvar') }}" id="form-usuario" style="margin-top:14px">
+    <input type="hidden" name="id">
+    <div class="row">
+      <label><small class="mut">Nome<span class="zh">姓名</span></small><input name="nome" placeholder="Ex.: Maria Souza"></label>
+      <label><small class="mut">E-mail<span class="zh">邮箱</span></small><input name="email" type="email" placeholder="para senha e código por e-mail" autocomplete="off"></label>
+      <label><small class="mut">Usuário (login)<span class="zh">登录名</span></small><input name="usuario" required minlength="3" placeholder="ex.: maria" autocomplete="off"></label>
+      <label><small class="mut">Senha 密码 <span id="senha-dica">(mín. 8 caracteres 至少8位)</span></small><input name="senha" type="password" minlength="8" autocomplete="new-password"></label>
+      <label><small class="mut">Situação<span class="zh">状态</span></small><select name="ativo"><option value="1">Ativo 启用</option><option value="0">Bloqueado 停用</option></select></label>
+    </div>
+    <label class="chk" style="margin-top:14px"><input type="checkbox" name="admin" onchange="document.getElementById('area-regiao').style.opacity=this.checked?.35:1"> <b>Administrador 管理员</b> <span class="mut">— vê tudo e gerencia usuários 查看全部并管理用户</span></label>
+    <div id="area-regiao" style="margin-top:14px">
+      <small class="mut" style="font-weight:600">Regiões<span class="zh">区域</span></small>
+      <div class="chips">{% for r in regioes %}<label class="chip"><input type="checkbox" name="regiao" value="{{ r }}" data-ufs="{{ regioes[r] | join(',') }}" onchange="marcaRegiao(this)"> {{ r }}</label>{% endfor %}</div>
+      <small class="mut" style="font-weight:600;display:block;margin-top:12px">Ou estados específicos<span class="zh">或指定州</span></small>
+      <div class="chips">{% for uf in todas_ufs %}<label class="chip uf"><input type="checkbox" name="uf" value="{{ uf }}"> {{ uf }}</label>{% endfor %}</div>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px"><button>Salvar usuário 保存用户</button>
+      <button type="button" class="btn sec" onclick="limpar()">Limpar 清空</button></div>
+  </form>
+</div>
+
+<div class="card">
+  <b>Quem tem acesso<span class="zh">有权限的用户</span></b>
+  <table style="margin-top:12px">
+    <thead><tr><th>Nome<span class="zh">姓名</span></th><th>Usuário<span class="zh">登录名</span></th><th>Acesso<span class="zh">权限</span></th><th>Último acesso<span class="zh">最近登录</span></th><th>Situação<span class="zh">状态</span></th><th></th></tr></thead>
+    {% for u in usuarios %}
+    <tr>
+      <td><b>{{ u.nome }}</b>{% if u.email and u.email != u.usuario %}<br><small class="mut">{{ u.email }}</small>{% endif %}</td><td>{{ u.usuario }}</td>
+      <td>{% if u.admin %}<span class="tag ok">Administrador 管理员</span>{% else %}
+          {% for uf in (u.ufs or '').split(',') if uf %}<span class="tag info" style="margin:0 3px 3px 0">{{ uf }}</span>{% endfor %}{% endif %}</td>
+      <td>{{ u.ultimo_acesso | dt if u.ultimo_acesso else 'nunca 从未' }}</td>
+      <td><span class="tag {{ 'ok' if u.ativo else 'warn' }}">{{ 'Ativo 启用' if u.ativo else 'Bloqueado 停用' }}</span></td>
+      <td style="white-space:nowrap">
+        <button type="button" class="link" style="color:var(--pri)" onclick='editar({{ {"id": u.id, "nome": u.nome, "usuario": u.usuario, "email": u.email, "admin": u.admin, "ufs": u.ufs, "ativo": u.ativo} | tojson }})'>editar 编辑</button>
+        {% if u.ativo %}<form method="post" action="{{ url_for('usuarios.link_senha', uid=u.id) }}" style="display:inline"><button class="link" style="color:var(--pri)">link de senha 密码链接</button></form>
+        {% if u.email and email_ligado %}<form method="post" action="{{ url_for('usuarios.link_senha', uid=u.id) }}" style="display:inline"><input type="hidden" name="por_email" value="1"><button class="link" style="color:var(--pri)">mandar por e-mail 邮件发送</button></form>{% endif %}{% endif %}
+        {% if u.id != usuario_atual.id %}
+        <form method="post" action="{{ url_for('usuarios.excluir', uid=u.id) }}" style="display:inline"><button class="link">excluir 删除</button></form>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<script>
+const F = document.getElementById('form-usuario');
+function marcaRegiao(c){ c.dataset.ufs.split(',').forEach(uf => { const i = F.querySelector(`input[name=uf][value=${uf}]`); if(i) i.checked = c.checked; }); }
+function limpar(){ F.reset(); F.id.value=''; document.getElementById('form-titulo').textContent='Novo usuário 新用户';
+  document.getElementById('senha-dica').textContent='(mín. 8 caracteres 至少8位)'; document.getElementById('area-regiao').style.opacity=1; }
+function editar(u){
+  limpar(); F.id.value=u.id; F.nome.value=u.nome||''; F.usuario.value=u.usuario; F.email.value=u.email||''; F.admin.checked=!!u.admin; F.ativo.value=u.ativo?'1':'0';
+  (u.ufs||'').split(',').forEach(uf => { const i = F.querySelector(`input[name=uf][value="${uf}"]`); if(i) i.checked = true; });
+  document.getElementById('form-titulo').textContent='Editando 编辑 ' + u.usuario;
+  document.getElementById('senha-dica').textContent='(deixe vazio para manter 留空则不修改)';
+  document.getElementById('area-regiao').style.opacity = u.admin ? .35 : 1;
+  F.scrollIntoView({behavior:'smooth'});
+}
+</script>
+{% endblock %}

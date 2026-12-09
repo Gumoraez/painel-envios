@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block conteudo %}
+{% set pend = n.status == 'pendente' and eh_admin %}
+<div class="card">
+  <div class="cab"><div><b>NF {{ n.numero }}</b> <span class="mut">série {{ n.serie }}</span>
+      <span class="tag {{ 'ok' if n.status == 'lancada' else ('warn' if n.status in ('pendente', 'cancelada', 'ignorada') else 'info') }}">{{ status_nf[n.status] }}{% if n.destino %} → {{ 'Matriz 总部' if n.destino == 'MATRIZ' else n.destino }}{% endif %}</span></div>
+    <a href="{{ url_for('notas') }}">← Notas fiscais 发票</a></div>
+  <div class="grid k4">
+    <div><small class="mut">Emitente<span class="zh">开票方</span></small><div>{{ n.emitente }}</div></div>
+    <div><small class="mut">Destinatário<span class="zh">收票方</span></small><div>{{ n.destinatario }}</div></div>
+    <div><small class="mut">Emissão<span class="zh">开票日期</span></small><div>{{ n.emissao | dt }}</div></div>
+    {% if eh_admin %}<div><small class="mut">Valor da nota<span class="zh">发票金额</span></small><div>{{ n.valor | brl }}</div></div>{% endif %}
+  </div>
+  {% if n.obs %}<div class="mut" style="font-size:12px;margin-top:8px">Observação da nota 发票备注: {{ n.obs }}</div>{% endif %}
+  {% if n.decidido_por %}<div class="mut" style="font-size:12px;margin-top:4px">{{ 'Ignorada 已忽略' if n.status == 'ignorada' else 'Liberada 已放行' }} por {{ n.decidido_por }} em {{ n.decidido_em | dt }}</div>{% endif %}
+  <div class="mut" style="font-size:11px;margin-top:4px">Chave 发票密钥: {{ n.chave }}</div>
+</div>
+
+<form method="post" class="card" style="margin-top:16px" action="{{ url_for('decidir_nota', chave=n.chave, acao='liberar') }}">
+  <div class="cab"><b>Itens<span class="zh">物品</span></b>
+    {% if pend %}<span class="mut">Ajuste o <b>nome da planilha</b> e a quantidade. Da próxima vez, o mesmo produto deste fornecedor já vem com o nome que você escolher aqui.<br>请调整表格中的名称和数量。下次同一供应商的同一产品会自动使用这里的名称。</span>{% endif %}</div>
+  <table class="nt">
+    <thead><tr>{% if pend %}<th style="width:28px"></th>{% endif %}<th>Descrição na nota<span class="zh">发票描述</span></th><th>Nome na planilha<span class="zh">表格名称</span></th><th>Nome em chinês<span class="zh">中文名</span></th><th style="width:90px">Qtd<span class="zh">数量</span></th>{% if eh_admin %}<th>Valor un.<span class="zh">单价</span></th>{% endif %}</tr></thead>
+    {% for it in itens %}
+    {% set i = loop.index0 %}
+    {% if pend or it.qtd_lancada %}
+    <tr>
+      {% if pend %}<td><input type="checkbox" name="usar_{{ i }}" value="1" checked></td>{% endif %}
+      <td style="font-size:12px"><div>{{ it.xprod }}</div><div class="mut">cód. 编码 {{ it.cprod }} · {{ '%g' % it.qtd }} {{ it.un }}</div></td>
+      {% if pend %}
+      <td><input name="nome_{{ i }}" value="{{ it.sug_nome }}">{% if it.lembrado %}<div class="mem">nome lembrado de nota anterior 已记住之前的名称</div>{% endif %}</td>
+      <td><input name="zh_{{ i }}" value="{{ it.sug_zh }}" style="width:120px"></td>
+      <td><input type="number" name="qtd_{{ i }}" value="{{ '%g' % it.qtd }}" min="0" step="any"></td>
+      {% else %}
+      <td><b>{{ it.nome }}</b></td><td>{{ it.zh }}</td><td>{{ '%g' % it.qtd_lancada }}</td>
+      {% endif %}
+      {% if eh_admin %}<td>{{ it.vun | brl }}</td>{% endif %}
+    </tr>
+    {% endif %}
+    {% endfor %}
+  </table>
+  {% if pend %}
+  <div class="acoes">
+    <label>Material a caminho para 物料发往
+      <select name="destino" required>
+        {% for d in destinos %}<option value="{{ d }}" {{ 'selected' if d == 'MATRIZ' }}>{{ 'Matriz (SHATAN) 总部' if d == 'MATRIZ' else 'Regional ' ~ d ~ ' 分部' }}</option>{% endfor %}
+      </select></label>
+    {% if n.uf_sugerida %}<span class="tag info">a observação da nota menciona 发票备注提到 {{ n.uf_sugerida }}</span>{% endif %}
+    <button>Liberar (material a caminho) 放行（物料在途）</button>
+    <button class="btn sec" formaction="{{ url_for('decidir_nota', chave=n.chave, acao='ignorar') }}" formnovalidate>Ignorar nota 忽略发票</button>
+  </div>
+  <div class="mut" style="font-size:12px;margin-top:8px">Liberar não lança nada ainda. Quem recebe clica em “Chegou, conferir”, confere os itens em Recebimentos e só então entra na planilha. Itens desmarcados não seguem.<br>放行不会立即录入。收货方点击“已到货，核对”并在收货页面确认后才入表。未勾选的物品不会放行。</div>
+  {% endif %}
+</form>
+{% if n.status == 'liberada' %}
+<form method="post" action="{{ url_for('nota_chegou', chave=n.chave) }}" class="card" style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+  <span>O material desta nota já chegou? 此发票的物料已到货吗？</span>
+  <button>Chegou, conferir 已到货，核对</button>
+</form>
+{% elif n.status == 'em_conferencia' %}
+<div class="flash aviso" style="margin-top:16px">Esta nota está em conferência. 此发票正在核对中。 <a href="{{ url_for('recebimentos') }}">Ir para Recebimentos 前往收货 →</a></div>
+{% endif %}
+<style>
+  .nt input:not([type=checkbox]){width:100%;box-sizing:border-box} .nt td{vertical-align:top}
+  .nt input[type=number]{width:80px}
+  .mem{font-size:11px;color:var(--ok);margin-top:2px}
+  .acoes{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  @media(max-width:700px){.nt th:nth-child(4),.nt td:nth-child(4){display:none}}
+</style>
+{% endblock %}

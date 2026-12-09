@@ -1,0 +1,57 @@
+﻿{% extends "base.html" %}
+{% block conteudo %}
+<div class="titulo-pg">
+  <div><h1>Faturas<span class="zh">账单</span></h1>
+    <p class="mut">Faturas do contrato dos Correios · última consulta {{ ultima | dt }} · verifica sozinho a cada {{ sync_horas | round(1) }} h e avisa quando aparece fatura nova.<br>巴西邮政合同账单 · 每 {{ sync_horas | round(1) }} 小时自动查询，有新账单时提醒。</p></div>
+</div>
+<div class="card">
+  {% if not contrato_ok %}<div class="flash erro" style="margin-top:12px">Preencha <code>CORREIOS_CONTRATO</code> e <code>CORREIOS_DR</code> no arquivo <code>.env</code> para consultar as faturas.</div>{% endif %}
+  {% if erro_sync %}<div class="flash erro" style="margin-top:12px">{{ erro_sync }}</div>{% endif %}
+  <div class="grid k4" style="margin-top:12px">
+    <div class="card kpi"><small>Total pago em faturas<span class="zh">账单已付总额</span></small><strong style="font-size:18px">{{ resumo.total | brl }}</strong></div>
+    <div class="card kpi"><small>Frete dos objetos<span class="zh">包裹运费</span></small><strong style="font-size:18px">{{ resumo.servicos | brl }}</strong></div>
+    <div class="card kpi"><small>Créditos e bônus<span class="zh">抵扣和奖励</span></small><strong style="font-size:18px;color:var(--ok)">{{ resumo.creditos | brl }}</strong></div>
+    <div class="card kpi"><small>Multas e juros por atraso<span class="zh">逾期罚款和利息</span></small><strong style="font-size:18px;color:var(--err)">{{ resumo.encargos | brl }}</strong></div>
+  </div>
+  <div style="overflow-x:auto"><table style="margin-top:12px" class="tab-fat">
+    <thead><tr><th>Fatura<span class="zh">账单</span></th><th>Fechamento<span class="zh">结算日</span></th><th>Vencimento<span class="zh">到期日</span></th><th>Frete<span class="zh">运费</span></th><th>Créditos<span class="zh">抵扣</span></th><th>Multas/juros<span class="zh">罚款/利息</span></th><th>Total<span class="zh">合计</span></th><th>Status<span class="zh">状态</span></th><th>Documentos<span class="zh">文件</span></th></tr></thead>
+    {% for f in faturas %}
+      {% set paga = f.pagamento or 'PAG' in (f.status or '') | upper %}
+      <tr>
+        <td><b>{{ f.fatura }}</b>{% if not f.vista %} <span class="badge">nova 新</span>{% endif %}
+          {% set its = ajustes[f.chave].itens or [] %}
+          {% if its %}<button type="button" class="det-btn" onclick="detalhes(this, 'det{{ loop.index }}')">▸ Detalhes 详情 ({{ its | length }})</button>{% endif %}</td>
+        <td>{{ f.fechamento | dt }}</td><td>{{ f.vencimento | dt }}</td>
+        {% set t = (ajustes[f.chave].totais or {}) %}
+        <td>{{ t.get('Servicos do ciclo atual') | brl }}</td>
+        <td>{{ (t.get('Creditos', 0) + t.get('Descontos', 0) + t.get('Credito remanescente', 0)) | brl if t else '' }}</td>
+        <td>{{ t.get('Encargos') | brl }}</td>
+        <td><b>{{ f.valor | brl }}</b></td>
+        <td><span class="tag {{ 'ok' if paga else 'warn' }}">{{ f.status or ('Paga' if paga else 'Em aberto') }}<span class="zh">{{ '已付' if paga else '未付' }}</span></span>
+          {% if f.pagamento %}<div class="mut" style="font-size:12px">pago em 付款于 {{ f.pagamento | dt }}</div>{% endif %}</td>
+        <td style="white-space:nowrap"><div><a href="{{ url_for('fatura_pdf', chave=f.chave, tipo='boleto') }}" target="_blank" rel="noopener">Boleto 付款单</a></div>
+            <div><a href="{{ url_for('fatura_pdf', chave=f.chave, tipo='sintetico') }}" target="_blank" rel="noopener">Extrato 明细</a></div></td>
+      </tr>
+      {% set n_fat = loop.index %}{% for i in ajustes[f.chave].itens or [] %}
+      <tr class="mut det-row det{{ n_fat }}" style="font-size:12px" hidden><td></td><td colspan="5">{{ i.tipo }}: {{ i.descricao }}</td><td>{{ i.valor | brl }}</td><td colspan="2"></td></tr>
+      {% endfor %}
+    {% else %}
+      <tr><td colspan="9" class="mut" style="text-align:center;padding:30px">Nenhuma fatura ainda. O painel consulta sozinho a cada {{ sync_horas | round(1) }} h. 暂无账单，面板每 {{ sync_horas | round(1) }} 小时自动查询。</td></tr>
+    {% endfor %}
+  </table></div>
+</div>
+<style>
+  .det-btn{min-height:auto;white-space:nowrap;display:inline-block;margin-top:6px;font:inherit;font-size:12px;font-weight:600;color:var(--pri);background:var(--pri3);border:0;border-radius:8px;padding:4px 10px;cursor:pointer;box-shadow:none}
+  .det-btn:hover{filter:brightness(.96)} .det-btn.on{background:var(--pri);color:#fff}
+  .det-row td{background:#f7faf8}
+</style>
+<script>
+function detalhes(btn, cls){
+  const linhas = document.querySelectorAll('.' + cls), abrir = linhas[0].hidden;
+  linhas.forEach(l => l.hidden = !abrir);
+  btn.classList.toggle('on', abrir);
+  btn.textContent = (abrir ? '▾ Esconder 收起' : '▸ Detalhes 详情') + ' (' + linhas.length + ')';
+}
+</script>
+<style>.tab-fat td:not(:first-child){white-space:nowrap} .k4 .kpi{min-height:auto} .k4 .kpi small{white-space:normal;padding-right:0}</style>
+{% endblock %}

@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="titulo-pg">
+  <div><h1>Recebimentos<span class="zh">收货</span></h1>
+    <p class="mut">Confira a caixa que chegou (envio dos Correios ou nota fiscal liberada) e tire a foto da nota. Só o que for confirmado entra na planilha de estoque.<br>请核对到货的箱子（邮政包裹或已放行的发票）并拍摄发票照片，确认后才会录入库存表。</p></div>
+</div>
+{% if avulsas %}
+<div class="card" id="avulsa">
+  <div class="cab"><b>Entradas avulsas aguardando aprovação<span class="zh">待审批的其他来源入库</span></b>
+    {% if not eh_admin %}<span class="mut">O administrador confere e aprova. 由管理员核对并批准。</span>{% endif %}</div>
+  {% for e in avulsas %}
+  <form method="post" class="rc" action="{{ url_for('entrada_decidir', eid=e.id, acao='aprovar') }}">
+    <div class="rc-top"><div>
+      <b>EA-{{ e.id }}</b> <span class="tag info">{{ 'Matriz' if e.local == 'MATRIZ' else e.local }}</span>
+      {% if e.nf_numero %}<span class="tag">NF {{ e.nf_numero }}</span>{% endif %}
+      <div style="margin-top:4px">Veio de 来源: <b>{{ e.origem }}</b></div>
+      <div class="mut" style="font-size:12px">Chegou em 到货 {{ e.chegada | dt }} · registrado por 登记人 {{ e.criado_por }} em {{ e.criado_em | dt }}{% if e.obs %} · {{ e.obs }}{% endif %}</div>
+      {% if e.anexo %}<div style="margin-top:6px"><a href="{{ url_for('entrada_anexo', eid=e.id) }}" target="_blank" rel="noopener">Ver anexo 查看附件 ({{ e.anexo_nome or e.anexo }})</a></div>{% endif %}
+    </div></div>
+    {% if eh_admin %}
+    <table class="ea-tab">
+      <thead><tr><th>Produto<span class="zh">物品</span></th><th style="width:140px">Quantidade<span class="zh">数量</span></th><th style="width:40px"></th></tr></thead>
+      <tbody class="ea-ap" data-itens='{{ e.itens | tojson }}' data-local="{{ e.local }}"></tbody>
+    </table>
+    <button type="button" class="link ea-add" onclick="eaLinha(this.previousElementSibling.querySelector('tbody'), '', '', null, '{{ e.local }}')">+ adicionar produto 添加物品</button>
+    {% if not e.itens %}<p class="mut" style="font-size:12px;margin:6px 0 0">Só veio o anexo: abra, confira e coloque os produtos antes de aprovar. 只有附件：请打开核对并填写物品后再批准。</p>{% endif %}
+    <input name="motivo" class="obs" maxlength="500" placeholder="Observação (obrigatória para recusar) 备注（拒绝时必填）">
+    <div class="rc-acoes">
+      <button>Aprovar e lançar no estoque 批准并入库</button>
+      <button class="btn sec cancelar" formaction="{{ url_for('entrada_decidir', eid=e.id, acao='recusar') }}" onclick="return motivoRecusa(this)">Recusar 拒绝</button>
+      <span class="mut" style="font-size:12px">Use os nomes do estoque (a lista aparece ao digitar). 请使用库存中的名称（输入时会显示列表）。</span>
+    </div>
+    {% else %}
+    <div class="sd-itens">{% for it in e.itens %}<span><b>{{ '%g' % it.qtd }}×</b> {{ it.material }}</span>{% else %}<span class="mut">Produtos serão conferidos pelo anexo. 将根据附件核对物品。</span>{% endfor %}</div>
+    {% if e.criado_por == (usuario_atual.nome or usuario_atual.usuario) %}
+    <div class="rc-acoes"><button class="btn sec cancelar" formaction="{{ url_for('entrada_decidir', eid=e.id, acao='excluir') }}">Excluir 删除</button></div>{% endif %}
+    {% endif %}
+  </form>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="cab"><b>Aguardando conferência<span class="zh">待核对</span></b></div>
+  {% for r in pendentes %}
+  <form method="post" class="rc" enctype="multipart/form-data" action="{{ url_for('decidir_recebimento', codigo=r.codigo, acao='confirmar') }}">
+    <div class="rc-top">
+      <div>{% if r.tipo == 'nf' %}<a href="{{ url_for('nota', chave=r.nf_chave) }}"><b>{{ r.titulo }}</b></a>
+        {% else %}<a href="{{ url_for('objeto', codigo=r.codigo) }}"><b>{{ r.codigo }}</b></a>{% endif %}
+        <span class="tag info">{{ 'Matriz' if r.uf == 'MATRIZ' else r.uf }}</span>
+        {% if r.dias is not none %}<span class="tag {{ 'warn' if r.dias >= 2 else 'ok' }}">{{ 'chegou hoje 今天到货' if r.dias == 0 else 'chegou há %d dia(s) · %d 天前到货' % (r.dias, r.dias) }}</span>{% endif %}
+        <div class="mut" style="font-size:12px">{{ 'Chegada avisada em 到货登记于' if r.tipo == 'nf' else 'Entregue em 签收于' }} {{ r.chegada | dt }}{% if r.destinatario %} · {{ r.destinatario }}{% endif %}{% if r.cidade_destino %} · {{ r.cidade_destino }}{% endif %}</div>
+      </div>
+    </div>
+    <table class="rc-tab">
+      <thead><tr><th>Material<span class="zh">物料</span></th><th>Nome em chinês<span class="zh">中文名</span></th><th style="width:90px">{{ 'Na nota' if r.tipo == 'nf' else 'Enviado' }}<span class="zh">{{ '发票数量' if r.tipo == 'nf' else '已发' }}</span></th><th style="width:130px">Recebido<span class="zh">实收</span></th></tr></thead>
+      {% for it in r.itens %}
+      <tr><td>{{ it.material }}</td><td class="mut">{{ it.zh }}</td>
+        <td>{{ '%g' % it.enviada if it.enviada is not none else '—' }}</td>
+        <td><input type="number" name="qtd_{{ loop.index0 }}" value="{{ '%g' % it.qtd if it.qtd is not none else '' }}" min="0" step="any" data-env="{{ it.enviada if it.enviada is not none else '' }}" oninput="diverg(this)"></td></tr>
+      {% endfor %}
+      <tbody class="extras"></tbody>
+    </table>
+    <button type="button" class="link add" onclick="extra(this)">+ adicionar item que veio a mais 添加多到的物品</button>
+    <input name="obs" class="obs" placeholder="Observação (ex.: 1 caixa amassada, faltou 5 unidades) — obrigatória para cancelar / 备注（如：1箱压坏、少5件）— 取消时必填" maxlength="500">
+    <div class="fotos-box">
+      <b>Foto da nota fiscal<span class="zh">发票照片</span></b>
+      <span class="mut" style="font-size:12px">Obrigatória para confirmar: tire 1 foto da nota fiscal (ou do termo de recebimento) que veio com o material.<br>确认收货必须拍 1 张随货发票（或收货单）的照片。</span>
+      <div class="fotos-prev"></div>
+      <label class="btn sec foto-btn">Tirar foto da nota 拍发票
+        <input type="file" accept="image/*" capture="environment" hidden onchange="addFotos(this)"></label>
+      <input type="file" name="fotos" hidden class="fotos-final">
+    </div>
+    <div class="rc-acoes">
+      <button onclick="return temFoto(this)">Confirmar recebimento 确认收货</button>
+      <button class="btn sec cancelar" formaction="{{ url_for('decidir_recebimento', codigo=r.codigo, acao='cancelar') }}"
+              onclick="return cancelar(this)">Cancelar 取消</button>
+      <span class="mut" style="font-size:12px">Altere a quantidade se chegou diferente. Item com 0 não entra no estoque.<br>数量不符请修改，填 0 的物品不入库。</span>
+    </div>
+  </form>
+  {% else %}
+  <p class="mut" style="text-align:center;padding:24px">Nenhum recebimento aguardando conferência. 没有待核对的收货。</p>
+  {% endfor %}
+</div>
+
+{% if historico %}
+<div class="card" style="margin-top:16px">
+  <div class="cab"><b>Histórico de conferências<span class="zh">核对记录</span></b><span class="mut">últimos 50 最近50条</span></div>
+  <table>
+    <thead><tr><th>Código<span class="zh">单号</span></th><th>UF<span class="zh">州</span></th><th>Situação<span class="zh">状态</span></th><th>Itens<span class="zh">物品</span></th><th>Por<span class="zh">核对人</span></th><th>Quando<span class="zh">时间</span></th><th>Observação<span class="zh">备注</span></th></tr></thead>
+    {% for r in historico %}
+    <tr><td>{% if r.tipo == 'nf' %}<a href="{{ url_for('nota', chave=r.nf_chave) }}">{{ r.titulo }}</a>{% else %}<a href="{{ url_for('objeto', codigo=r.codigo) }}">{{ r.codigo }}</a>{% endif %}</td><td>{{ 'Matriz' if r.uf == 'MATRIZ' else r.uf }}</td>
+      <td><span class="tag {{ 'ok' if r.status == 'confirmado' else 'warn' }}">{{ r.status | capitalize }}<span class="zh">{{ '已确认' if r.status == 'confirmado' else '已取消' }}</span></span></td>
+      <td style="font-size:12px">{% for it in r.itens %}<div>{{ '%g' % (it.qtd or 0) }}× {{ it.material }}{% if it.enviada is not none and it.qtd != it.enviada %} <span style="color:var(--warn)">(enviado 已发 {{ '%g' % it.enviada }})</span>{% endif %}</div>{% endfor %}</td>
+      <td>{{ r.decidido_por }}</td><td>{{ r.decidido_em | dt }}</td><td class="mut" style="font-size:12px">{{ r.obs or '' }}
+        {% if r.fotos %}<div class="fotos-hist">{% for f in r.fotos %}<a href="{{ url_for('foto_recebimento', codigo=r.codigo, nome=f) }}" target="_blank" rel="noopener"><img src="{{ url_for('foto_recebimento', codigo=r.codigo, nome=f) }}" alt="foto" loading="lazy"></a>{% endfor %}</div>{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{% if avulsas_hist %}
+<div class="card" style="margin-top:16px">
+  <div class="cab"><b>Histórico de entradas avulsas<span class="zh">其他来源入库记录</span></b><span class="mut">últimas 30 最近30条</span></div>
+  <table>
+    <thead><tr><th>Entrada<span class="zh">编号</span></th><th>Estoque<span class="zh">库存</span></th><th>Veio de<span class="zh">来源</span></th><th>Itens<span class="zh">物品</span></th><th>Situação<span class="zh">状态</span></th><th>Observação<span class="zh">备注</span></th></tr></thead>
+    {% for e in avulsas_hist %}
+    <tr><td><b>EA-{{ e.id }}</b><div class="mut" style="font-size:12px">{{ e.chegada | dt }}</div>
+        {% if e.anexo %}<a href="{{ url_for('entrada_anexo', eid=e.id) }}" target="_blank" rel="noopener" style="font-size:12px">anexo 附件</a>{% endif %}</td>
+      <td>{{ 'Matriz' if e.local == 'MATRIZ' else e.local }}</td>
+      <td>{{ e.origem }}{% if e.nf_numero %}<div class="mut" style="font-size:12px">NF {{ e.nf_numero }}</div>{% endif %}<div class="mut" style="font-size:12px">por {{ e.criado_por }}</div></td>
+      <td style="font-size:12px">{% for it in e.itens %}<div>{{ '%g' % it.qtd }}× {{ it.material }}</div>{% endfor %}</td>
+      <td><span class="tag {{ 'ok' if e.status == 'aprovada' else 'warn' }}">{{ {'aprovada': 'Aprovada 已批准', 'recusada': 'Recusada 已拒绝', 'excluida': 'Excluída 已删除'}[e.status] }}</span>
+        <div class="mut" style="font-size:12px">{{ e.decidido_por }} · {{ e.decidido_em | dt }}</div></td>
+      <td class="mut" style="font-size:12px">{{ e.motivo or '' }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+<style>
+  .ea-tab input{width:100%} .ea-add{color:var(--pri);justify-self:start;margin-top:6px}
+  .ea-tab .x{color:var(--err)}
+  .sd-itens{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px}
+  .rc{border:1px solid var(--bd,#e3ebe7);border-radius:12px;padding:14px;margin-top:12px}
+  .rc-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .rc-tab input{width:110px} .rc-tab input.dif{border-color:var(--warn);background:var(--warnbg)}
+  .rc .obs{width:100%;margin-top:10px;box-sizing:border-box}
+  .rc .add{color:var(--pri);margin-top:6px}
+  .rc-acoes{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .fotos-box{margin-top:12px;padding:12px;border:1px dashed var(--pri);border-radius:12px;display:flex;flex-direction:column;gap:8px}
+  .foto-btn{align-self:flex-start;cursor:pointer} .fotos-box.falta{border-color:var(--err);background:var(--errbg)}
+  .fotos-prev{display:flex;flex-wrap:wrap;gap:8px} .fotos-prev div{position:relative}
+  .fotos-prev img,.fotos-hist img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--bd,#e3ebe7)}
+  .fotos-prev button{position:absolute;top:-6px;right:-6px;border:0;border-radius:50%;width:22px;height:22px;padding:0;background:var(--err);color:#fff;cursor:pointer;font-size:12px}
+  .fotos-hist{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px} .fotos-hist img{width:56px;height:56px}
+  .rc .cancelar{color:var(--err);border-color:var(--err)}
+  @media(max-width:700px){.rc-tab th:nth-child(2),.rc-tab td:nth-child(2){display:none}}
+</style>
+<script>
+// ---- entrada avulsa ----
+function eaLinha(tbody, material, qtd, selLocal, local){
+  const tr = document.createElement('tr');
+  const l = local || '';
+  tr.innerHTML = '<td><input name="material" list="dle-' + l + '" placeholder="Nome do produto 物品名称" autocomplete="off"></td>' +
+                 '<td><input type="number" name="qtd" min="0" step="any"></td>' +
+                 '<td><button type="button" class="link x" onclick="this.closest(\'tr\').remove()">✕</button></td>';
+  tr.querySelector('[name=material]').value = material || '';
+  tr.querySelector('[name=qtd]').value = qtd || '';
+  tbody.appendChild(tr);
+}
+document.querySelectorAll('.ea-ap').forEach(tb => {
+  const itens = JSON.parse(tb.dataset.itens || '[]');
+  if(!itens.length) eaLinha(tb, '', '', null, tb.dataset.local);
+  itens.forEach(it => eaLinha(tb, it.material, it.qtd, null, tb.dataset.local));
+});
+function motivoRecusa(b){
+  const m = b.form.querySelector('[name=motivo]');
+  if(!m.value.trim()){ alert('Escreva o motivo da recusa na observação.\n请在备注中填写拒绝原因。'); m.focus(); return false; }
+  return true;
+}
+function diverg(i){ i.classList.toggle('dif', i.dataset.env !== '' && Number(i.value) !== Number(i.dataset.env)); }
+document.querySelectorAll('.rc-tab input[data-env]').forEach(diverg);
+function extra(b){
+  const tr = document.createElement('tr');
+  tr.innerHTML = '<td colspan="2"><input name="extra_material" placeholder="Material 物料" style="width:100%"></td><td>—</td>' +
+                 '<td><input type="number" name="extra_qtd" min="0" step="any"></td>';
+  b.previousElementSibling.querySelector('.extras').appendChild(tr);
+}
+// fotos: reduz no próprio celular (até 1600 px, JPG) antes de enviar, para subir rápido
+const _fotos = new WeakMap();
+function listaFotos(form){ if(!_fotos.has(form)) _fotos.set(form, []); return _fotos.get(form); }
+function reduzir(file){
+  return new Promise(ok => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => ok(b ? new File([b], 'foto.jpg', {type: 'image/jpeg'}) : file), 'image/jpeg', 0.82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); ok(file); };
+    img.src = url;
+  });
+}
+async function addFotos(inp){
+  const form = inp.form, lista = listaFotos(form);
+  if(inp.files[0]){ lista.length = 0; lista.push(await reduzir(inp.files[0])); }  // 1 foto só: a nova troca a anterior
+  inp.value = ''; desenhaFotos(form);
+}
+function desenhaFotos(form){
+  const lista = listaFotos(form), prev = form.querySelector('.fotos-prev'), dt = new DataTransfer();
+  prev.innerHTML = '';
+  lista.forEach((f, i) => {
+    dt.items.add(f);
+    const d = document.createElement('div'), im = document.createElement('img'), x = document.createElement('button');
+    im.src = URL.createObjectURL(f); x.type = 'button'; x.textContent = '✕';
+    x.onclick = () => { lista.splice(i, 1); desenhaFotos(form); };
+    d.append(im, x); prev.appendChild(d);
+  });
+  form.querySelector('.fotos-final').files = dt.files;
+  form.querySelector('.fotos-box').classList.remove('falta');
+}
+function temFoto(b){
+  if(listaFotos(b.form).length) { b.disabled = true; b.textContent = 'Enviando… 上传中'; b.form.submit(); return false; }
+  b.form.querySelector('.fotos-box').classList.add('falta');
+  alert('Tire a foto da nota fiscal para confirmar.\n请拍摄发票照片后再确认收货。');
+  return false;
+}
+function cancelar(b){
+  const obs = b.form.querySelector('.obs');
+  if(!obs.value.trim()){ alert('Escreva o motivo do cancelamento na observação.\n请在备注中填写取消原因。'); obs.focus(); return false; }
+  return true;
+}
+</script>
+{% include "_entrada_modal.html" %}
+{% endblock %}

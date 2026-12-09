@@ -1,0 +1,8 @@
+# segredos e dados: nunca sobem para a nuvem pelo código
+.env
+*.db
+*.db-journal
+*.restaurar
+notas_xml/
+__pycache__/
+*.log

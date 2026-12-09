@@ -1,0 +1,90 @@
+{# Janela de registrar entrada avulsa (material que chegou sem ser enviado pelo painel). Usa entrada_ctx(). #}
+{% set ectx = entrada_ctx() %}
+{% if ectx.locais %}
+<dialog id="dlg-entrada" class="dlg">
+  <form method="post" action="{{ url_for('entrada_nova') }}" enctype="multipart/form-data" id="ea-form" onsubmit="return enviarEntrada()">
+    <input type="hidden" name="voltar" value="{{ request.full_path }}">
+    <div class="dlg-cab"><b>Registrar entrada<span class="zh">登记入库</span></b>
+      <button type="button" class="link" onclick="document.getElementById('dlg-entrada').close()" style="font-size:20px">✕</button></div>
+    <p class="mut" style="margin:0 0 10px;font-size:13px">Material que chegou sem ser enviado pelo painel (fornecedor direto, outra regional, entregue em mãos). Entra no estoque depois que o administrador aprovar.<br>
+      非面板寄出的到货物料（供应商直送、其他分部、亲手送达）。管理员批准后入库。</p>
+    <div class="dlg-grid">
+      <label><small class="mut">Estoque que recebeu<span class="zh">收货库存</span></small>
+        <select name="local" id="ea-local" onchange="trocaListaEntrada()" required>
+          {% for l in ectx.locais %}<option value="{{ l }}" {{ 'selected' if l == (saida_local or local) }}>{{ 'Matriz' if l == 'MATRIZ' else l }}</option>{% endfor %}</select></label>
+      <label><small class="mut">De onde veio<span class="zh">来源</span></small>
+        <input name="origem" required maxlength="150" placeholder="Fornecedor, regional, OPPO… 供应商/分部"></label>
+      <label><small class="mut">Chegou em<span class="zh">到货日期</span></small>
+        <input type="date" name="chegada" value="{{ ectx.hoje }}" max="{{ ectx.hoje }}"></label>
+    </div>
+    <div class="ea-anexo">
+      <b>Anexo (opcional)<span class="zh">附件（选填）</span></b>
+      <span class="mut" style="font-size:12px">Foto da nota ou da caixa, PDF, ou XML da NF-e (o XML preenche os produtos sozinho). 发票/箱子照片、PDF或NF-e XML（XML自动填写物品）。</span>
+      <input type="file" name="anexo" accept="image/*,.pdf,.xml,application/pdf,text/xml" onchange="lerXmlEntrada(this)">
+      <span class="mut" id="ea-xml-msg" style="font-size:12px"></span>
+    </div>
+    <div style="margin-top:14px"><b>Produtos que chegaram<span class="zh">到货物品</span></b>
+      <span class="mut" style="font-size:12px">digite à mão ou use o anexo 手动填写或使用附件</span></div>
+    <div id="ea-itens"></div>
+    <button type="button" class="link" style="color:var(--pri);margin-top:6px" onclick="linhaEntrada()">+ adicionar produto 添加物品</button>
+    <label style="margin-top:10px"><small class="mut">Observação (opcional)<span class="zh">备注（选填）</span></small><input name="obs" maxlength="500"></label>
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end">
+      <button type="button" class="btn sec" onclick="document.getElementById('dlg-entrada').close()">Cancelar 取消</button>
+      <button>Enviar para aprovação 提交审批</button></div>
+  </form>
+</dialog>
+{% for l, ns in ectx.nomes.items() %}<datalist id="dle-{{ l }}">{% for n in ns %}<option value="{{ n }}">{% endfor %}</datalist>{% endfor %}
+<style>
+  .dlg{border:0;border-radius:18px;padding:22px;width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 40px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .dlg::backdrop{background:rgba(10,30,20,.45)}
+  .dlg-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:16px}
+  .dlg label{display:block} .dlg input,.dlg select{width:100%;box-sizing:border-box}
+  .dlg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+  @media(max-width:640px){.dlg-grid{grid-template-columns:1fr}}
+  .ea-anexo{margin-top:12px;padding:12px;border:1px dashed var(--pri);border-radius:12px;display:flex;flex-direction:column;gap:6px}
+  .ln-ent{display:grid;grid-template-columns:1fr 110px 32px;gap:8px;align-items:center;margin-top:8px}
+</style>
+<script>
+function localEntrada(){ return document.getElementById('ea-local').value; }
+function abrirEntrada(){
+  if(!document.querySelector('#ea-itens .ln-ent')) linhaEntrada();
+  document.getElementById('dlg-entrada').showModal();
+}
+function linhaEntrada(material, qtd){
+  const div = document.createElement('div'); div.className = 'ln-ent';
+  div.innerHTML = '<input name="material" placeholder="Nome do produto 物品名称" list="dle-' + localEntrada() + '" autocomplete="off">' +
+    '<input name="qtd" type="number" min="0" step="any" placeholder="Qtd 数量">' +
+    '<button type="button" class="link" title="remover 删除" onclick="this.parentNode.remove()">✕</button>';
+  div.querySelector('[name=material]').value = material || '';
+  div.querySelector('[name=qtd]').value = qtd || '';
+  document.getElementById('ea-itens').appendChild(div);
+}
+function trocaListaEntrada(){
+  document.querySelectorAll('#ea-itens [name=material]').forEach(i => i.setAttribute('list', 'dle-' + localEntrada()));
+}
+async function lerXmlEntrada(inp){
+  const msg = document.getElementById('ea-xml-msg'), f = inp.files[0];
+  msg.textContent = '';
+  if(!f || !/\.xml$/i.test(f.name)) return;
+  const fd = new FormData(); fd.append('anexo', f);
+  msg.textContent = 'Lendo a nota... 正在读取发票...';
+  try {
+    const r = await fetch('{{ url_for("entrada_ler_xml") }}', {method: 'POST', body: fd}), d = await r.json();
+    if(!r.ok){ msg.textContent = d.erro || 'Não consegui ler o XML.'; return; }
+    document.getElementById('ea-itens').innerHTML = '';
+    d.itens.forEach(it => linhaEntrada(it.material, it.qtd));
+    const origem = document.querySelector('#ea-form [name=origem]');
+    if(!origem.value) origem.value = d.emitente;
+    msg.textContent = 'NF ' + d.numero + ' (' + d.emitente + '): ' + d.itens.length + ' produto(s) preenchido(s). Confira os nomes. 已填写 ' + d.itens.length + ' 个物品，请核对名称。';
+  } catch(e){ msg.textContent = 'Não consegui ler o XML. 无法读取XML。'; }
+}
+function enviarEntrada(){
+  const f = document.getElementById('ea-form');
+  const temItem = [...f.querySelectorAll('.ln-ent')].some(l => l.querySelector('[name=material]').value.trim() && Number(l.querySelector('[name=qtd]').value) > 0);
+  if(!temItem && !f.querySelector('[name=anexo]').files.length){
+    alert('Coloque os produtos que chegaram ou anexe a nota/foto.\n请填写到货物品或上传发票/照片。'); return false; }
+  const b = f.querySelector('button:not([type])'); b.disabled = true; b.textContent = 'Enviando… 提交中';
+  return true;
+}
+</script>
+{% endif %}

@@ -1,0 +1,72 @@
+﻿{% extends "base.html" %}
+{% block conteudo %}
+<div class="titulo-pg">
+  <div><a href="{{ url_for('estoque', local=local or None) }}" class="mut" style="text-decoration:none">← Estoque 库存</a>
+    <h1>Saídas de material<span class="zh">物料出库</span></h1>
+    <p class="mut">Registre todo material que sai do estoque da regional: levado em mãos, pelos Correios, por transportadora ou retirado no local. A baixa vai direto para a aba de saída do Feishu.<br>登记所有从分部库存发出的物料：亲自送达、邮政、物流公司或现场自取。出库会直接写入飞书出库表。</p></div>
+</div>
+
+{% if not locais %}
+<div class="card"><p class="mut">Nenhuma regional liberada para o seu acesso. 你的权限下没有分部。</p></div>
+{% else %}
+<div class="card row" style="align-items:center;justify-content:space-between">
+  <span class="mut">Para tirar material do estoque, clique em Registrar saída. Chegou material de fora do painel? Registrar entrada. 点击“登记出库”从库存发出物料；收到非面板寄出的物料请点“登记入库”。</span>
+  <span style="flex:0 0 auto;display:flex;gap:8px;flex-wrap:wrap">
+    {% if entrada_ctx().locais %}<button type="button" style="white-space:nowrap" onclick="abrirEntrada()">Registrar entrada 登记入库</button>{% endif %}
+    {% if estoque_saida %}<button type="button" style="white-space:nowrap" onclick="abrirSaida()">Registrar saída 登记出库</button>{% endif %}</span>
+  {% if erro %}<p class="flash erro" style="width:100%">Não consegui ler o estoque {{ erro }}</p>{% endif %}
+</div>
+
+<div class="card">
+  <div class="cab" id="a-caminho"><b>A caminho<span class="zh">运送中</span></b><span class="mut">Quando o material chegar, marque quem recebeu. 物料送达后请填写收货人。</span></div>
+  {% for s in abertas %}
+  {% set atrasada = s.dias is not none and s.dias >= dias_alerta %}
+  <div class="sd {{ 'atrasada' if atrasada }}">
+    <div class="sd-top">
+      <div><b>SR-{{ s.id }}</b> <span class="tag info">{{ s.local }}</span> <span class="tag">{{ s.modalidade }}</span>
+        {% if atrasada %}<span class="tag warn">há {{ s.dias }} dias sem confirmar 已 {{ s.dias }} 天未确认</span>{% endif %}
+        <div style="margin-top:4px"><b>{{ s.destino }}</b>{% if s.responsavel %} · levou 带走人: {{ s.responsavel }}{% endif %}{% if s.transportadora %} · {{ s.transportadora }}{% endif %}{% if s.rastreio %} · <b>{{ s.rastreio }}</b>{% endif %}</div>
+        <div class="mut" style="font-size:12px">Saiu em 出库于 {{ s.data_envio | dt }} · registrado por 登记人 {{ s.criado_por }}{% if s.status_correios %} · {{ s.status_correios }}{% endif %}{% if s.obs %} · {{ s.obs }}{% endif %}</div>
+        <div class="sd-itens">{% for it in s.itens %}<span><b>{{ '%g' % it.qtd }}×</b> {{ it.material }}</span>{% endfor %}</div>
+      </div>
+    </div>
+    <div class="sd-acoes">
+      <form method="post" action="{{ url_for('saida_acao', sid=s.id, acao='entregue') }}" class="row" style="gap:8px;flex:1 1 420px">
+        <input name="recebido_por" required maxlength="80" placeholder="Quem recebeu? 收货人" style="flex:1 1 180px">
+        <input type="date" name="entregue_em" value="{{ hoje }}" max="{{ hoje }}" style="flex:0 0 150px">
+        <button style="flex:0 0 auto;white-space:nowrap">Entregue 已送达</button>
+        <button class="btn sec" style="flex:0 0 auto;white-space:nowrap" formnovalidate
+                formaction="{{ url_for('saida_acao', sid=s.id, acao='retirado') }}">Retirado no local 现场自取</button></form>
+      <form method="post" action="{{ url_for('saida_acao', sid=s.id, acao='cancelar') }}">
+        <button class="btn sec" style="color:var(--err);border-color:var(--err);white-space:nowrap">Cancelar 取消</button></form>
+    </div>
+  </div>
+  {% else %}<p class="mut">Nada a caminho. 没有运送中的物料。</p>{% endfor %}
+</div>
+
+<div class="card">
+  <div class="cab"><b>Histórico<span class="zh">历史记录</span></b></div>
+  <table>
+    <thead><tr><th>Saída<span class="zh">出库单</span></th><th>Regional<span class="zh">分部</span></th><th>Para onde<span class="zh">去向</span></th><th>Como<span class="zh">方式</span></th><th>Materiais<span class="zh">物料</span></th><th>Situação<span class="zh">状态</span></th></tr></thead>
+    {% for s in historico %}
+    <tr><td><b>SR-{{ s.id }}</b><div class="mut" style="font-size:12px">{{ s.data_envio | dt }}</div></td><td>{{ s.local }}</td>
+      <td>{{ s.destino }}{% if s.responsavel %}<div class="mut" style="font-size:12px">{{ s.responsavel }}</div>{% endif %}</td>
+      <td>{{ s.modalidade }}{% if s.rastreio %}<div class="mut" style="font-size:12px">{{ s.rastreio }}</div>{% endif %}</td>
+      <td style="font-size:13px">{% for it in s.itens %}<div><b>{{ '%g' % it.qtd }}×</b> {{ it.material }}</div>{% endfor %}</td>
+      <td><span class="tag {{ 'ok' if s.status == 'entregue' else 'warn' }}">{{ status_saida[s.status] }}</span>
+        <div class="mut" style="font-size:12px">{% if s.status == 'entregue' %}{{ s.entregue_em | dt }}{% if s.recebido_por %} · {{ s.recebido_por }}{% endif %}{% else %}por {{ s.decidido_por }}{% endif %}</div></td></tr>
+    {% else %}<tr><td colspan="6" class="empty">Nenhuma saída ainda. 暂无出库记录。</td></tr>{% endfor %}
+  </table>
+</div>
+{% endif %}
+
+<style>
+  .sd{border:1px solid var(--bd,#e3ebe7);border-radius:12px;padding:14px;margin-top:12px}
+  .sd.atrasada{border-color:var(--warn);background:var(--warnbg)}
+  .sd-itens{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px}
+  .sd-acoes{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+</style>
+
+{% include "_saida_modal.html" %}
+{% include "_entrada_modal.html" %}
+{% endblock %}

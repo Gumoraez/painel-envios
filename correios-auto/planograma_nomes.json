@@ -1,0 +1,3954 @@
+{
+"A 58 CARTAO SPEC": {
+"certo": "FICHA TECNICA A58",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A4 A6X": {
+"certo": "A4 A6X 5G",
+"conf": "baixa",
+"pag": "17",
+"obs": "Confirme se é A6x 4G ou 5G.",
+"ok": false,
+"no_plano": true
+},
+"A40 CARTAO SPEC": {
+"certo": "FICHA TECNICA A40",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A40 TAG": {
+"certo": "TAG A40",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A5 4G CARTAO SPEC": {
+"certo": "FICHA TECNICA A5 4G",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A5 4G TAG AMERICANAS": {
+"certo": "TAG A5 4G - AMERICANAS",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A5 5G CARTAO SPEC": {
+"certo": "FICHA TECNICA A5 5G",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A5 5G CARTAO SPEC CLARO PAPEL": {
+"certo": "FICHA TECNICA A5 5G - PAPEL - CLARO",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A5 5G CARTAO SPEC PAPEL": {
+"certo": "FICHA TECNICA A5 5G - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A5 5G TAG": {
+"certo": "TAG A5 5G",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A5 5G TAG AMERICANAS": {
+"certo": "TAG A5 5G - AMERICANAS",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A5 4G CARTAO SPEC PAPEL": {
+"certo": "FICHA TECNICA A5 4G - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A5 PRO CARTAO SPEC": {
+"certo": "FICHA TECNICA A5 PRO",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”. (material antigo: pág. 7 manda remover da exposição)",
+"ok": false,
+"no_plano": true
+},
+"A5 PRO 5G CARTAO SPEC CLARO": {
+"certo": "FICHA TECNICA A5 PRO - CLARO",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”. (material antigo: pág. 7 manda remover da exposição)",
+"ok": false,
+"no_plano": true
+},
+"A5 PRO TAG": {
+"certo": "TAG A5 PRO",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "material antigo: pág. 7 manda remover da exposição",
+"ok": false,
+"no_plano": true
+},
+"A5 PRO 5G TAG CLARO": {
+"certo": "TAG A5 PRO - CLARO",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "material antigo: pág. 7 manda remover da exposição",
+"ok": false,
+"no_plano": true
+},
+"A5 PRO CARTAO SPEC PAPEL": {
+"certo": "FICHA TECNICA A5 PRO - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”. (material antigo: pág. 7 manda remover da exposição)",
+"ok": false,
+"no_plano": true
+},
+"A5 PRO TAG AMERICANAS": {
+"certo": "TAG A5 PRO - AMERICANAS",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "material antigo: pág. 7 manda remover da exposição",
+"ok": false,
+"no_plano": true
+},
+"A5 TAG": {
+"certo": "TAG A5",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A58 TAG": {
+"certo": "TAG A58",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A6 PRO CARTAO SPEC PAPEL": {
+"certo": "FICHA TECNICA A6 PRO - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A6 PRO TAG AMERICANAS": {
+"certo": "TAG A6 PRO - AMERICANAS",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A6 PRO A4": {
+"certo": "A4 A6 PRO",
+"conf": "alta",
+"pag": "17, 25, 34",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A6 PRO CARTAO SPEC": {
+"certo": "FICHA TECNICA A6 PRO",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A6 PRO CARTAO SPEC CLARO": {
+"certo": "FICHA TECNICA A6 PRO - CLARO",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A6 PRO FLYER": {
+"certo": "FLYER A6 PRO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"A6 PRO TAG": {
+"certo": "TAG A6 PRO",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A6 PRO TAG CLARO": {
+"certo": "TAG A6 PRO - CLARO",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A60 CARTAO SPEC": {
+"certo": "FICHA TECNICA A60",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A60 TAG AMERICANAS": {
+"certo": "TAG A60 - AMERICANAS",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A6X 5G CARTAO SPEC PAPEL": {
+"certo": "FICHA TECNICA A6X 5G - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A6X 4G CARTAO SPEC": {
+"certo": "FICHA TECNICA A6X 4G",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A6X 4G CARTAO SEPC PAPEL": {
+"certo": "FICHA TECNICA A6X 4G - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A6X 4G TAG": {
+"certo": "TAG A6X 4G",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A6X 4G TAG AMERICANAS": {
+"certo": "TAG A6X 4G - AMERICANAS",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"ALARMES STRONG": {
+"certo": "ALARME OPPO STRONG",
+"conf": "alta",
+"pag": "19, 51, 52",
+"obs": "Planograma: “Alarme OPPO – Strong”.",
+"ok": false,
+"no_plano": true
+},
+"BEXIGA BRANCA": {
+"certo": "BEXIGA BRANCA",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"BEXIGA ROSA": {
+"certo": "BEXIGA ROSA",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"BEXIGAS VERDE": {
+"certo": "BEXIGA VERDE",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CABO PARA MESA": {
+"certo": "CABO PARA MESA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CADERNO OPPO": {
+"certo": "AGENDA OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CAIXA DE PRESENTE VERDE": {
+"certo": "CAIXA DE PRESENTE VERDE",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"CAIXA DE PRESENTE VERMELHA": {
+"certo": "CAIXA DE PRESENTE VERMELHA",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"CAMISETA BASICA FEMININA G": {
+"certo": "CAMISETA BASICA FEMININA G",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAMISETA BASICA FEMININA GG": {
+"certo": "CAMISETA BASICA FEMININA GG",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAMISETA BASICA MASCULINA G": {
+"certo": "CAMISETA BASICA MASCULINA G",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAMISETA BASICA MASCULINA GG": {
+"certo": "CAMISETA BASICA MASCULINA GG",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAMISETA BASICA MASCULINA P": {
+"certo": "CAMISETA BASICA MASCULINA P",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAMISETA BASICA MASCULINA XG": {
+"certo": "CAMISETA BASICA MASCULINA XG",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAMISETA BASICA NOVA FEMININA P": {
+"certo": "CAMISETA BASICA NOVA FEMININA P",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAMISETA RENO FEMININA G": {
+"certo": "CAMISETA RENO FEMININA G",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAMISETA RENO FEMININA P": {
+"certo": "CAMISETA RENO FEMININA P",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAMISETA RENO MASCULINA G": {
+"certo": "CAMISETA RENO MASCULINA G",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAMISETA RENO MASCULINA P": {
+"certo": "CAMISETA RENO MASCULINA P",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAMISETA RENO MASCULINA XG": {
+"certo": "CAMISETA RENO MASCULINA XG",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CANETA OPPO": {
+"certo": "CANETA OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"CANVA PARTE DE CIMA 1200CM RENO 13F": {
+"certo": "CANVAS SUPERIOR 1.2M RENO13 F",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Linha antiga (não aparece nos materiais vigentes).",
+"ok": false,
+"no_plano": true
+},
+"CANVA PARTE DE CIMA RENO 11F GERAL": {
+"certo": "CANVAS SUPERIOR RENO11 F",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Linha antiga (não aparece nos materiais vigentes).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE BAIXO 1200CM RENO 14 CASAS BAHIA": {
+"certo": "CANVAS INFERIOR 1.2M RENO14 - CASAS BAHIA",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE BAIXO 1200CM OPPO FIND X9 PRO": {
+"certo": "CANVAS INFERIOR 1.2M FIND X9 PRO",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE BAIXO 1200CM RENO 11F": {
+"certo": "CANVAS INFERIOR 1.2M RENO11 F",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Linha antiga (não aparece nos materiais vigentes).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE BAIXO 1200CM RENO 14 GERAL": {
+"certo": "CANVAS INFERIOR 1.2M RENO14",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE BAIXO 1600CM RENO 14 CASAS BAHIA": {
+"certo": "CANVAS INFERIOR 1.6M RENO14 - CASAS BAHIA",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE BAIXO 1600CM RENO 14 GERAL": {
+"certo": "CANVAS INFERIOR 1.6M RENO14",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE BAIXO 1600CM RENO 14 PONTO FRIO": {
+"certo": "CANVAS INFERIOR 1.6M RENO14 - PONTO FRIO",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE BAIXO 80CM AMERICNAS A5 PRO": {
+"certo": "CANVAS INFERIOR 0.8M A5 PRO - AMERICANAS",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE BAIXO 80CM RENO 14 GERAL": {
+"certo": "CANVAS INFERIOR 0.8M RENO14",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE BAIXO PONTO FRIO": {
+"certo": "CANVAS INFERIOR - PONTO FRIO",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE CIMA 1200CM OPPO FIND X9 PRO": {
+"certo": "CANVAS SUPERIOR 1.2M FIND X9 PRO",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE CIMA 1200CM RENO 14 CASAS BAHIA": {
+"certo": "CANVAS SUPERIOR 1.2M RENO14 - CASAS BAHIA",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE BAIXO 1200CM RENO 14 CASAS BAHIA": {
+"certo": "CANVAS INFERIOR 1.2M RENO14 - CASAS BAHIA",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE CIMA 1200CM RENO 14 GERAL": {
+"certo": "CANVAS SUPERIOR 1.2M RENO14",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE CIMA 1600CM RENO 14 CASAS BAHIA": {
+"certo": "CANVAS SUPERIOR 1.6M RENO14 - CASAS BAHIA",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE CIMA 1600CM RENO 14 GERAL": {
+"certo": "CANVAS SUPERIOR 1.6M RENO14",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE CIMA 1600CM RENO 14 PONTO FRIO": {
+"certo": "CANVAS SUPERIOR 1.6M RENO14 - PONTO FRIO",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE CIMA 80CM AMERICANAS A5 PRO": {
+"certo": "CANVAS SUPERIOR 0.8M A5 PRO - AMERICANAS",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE CIMA 80CM RENO 14 GERAL": {
+"certo": "CANVAS SUPERIOR 0.8M RENO14",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS RENO 13F PARTE DE CIMA CASAS BAHIA": {
+"certo": "CANVAS SUPERIOR RENO13 F - CASAS BAHIA",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Linha antiga (não aparece nos materiais vigentes).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS RENO 14 PARTE DE CIMA PONTO FRIO": {
+"certo": "CANVAS SUPERIOR RENO14 - PONTO FRIO",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CARTAO BENEFICIO": {
+"certo": "CARTAO BENEFICIO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CASACO OPPO": {
+"certo": "JAQUETA OPPO",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CORDAO": {
+"certo": "CORDAO CRACHA OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"PORTA CRACHA": {
+"certo": "PORTA CRACHA",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"DISPLAY A4 ACRILICO": {
+"certo": "ACRILICO A4 OPPO",
+"conf": "alta",
+"pag": "14",
+"obs": "Planograma: “A4 OPPO” (o acrílico de mesa que segura o A4).",
+"ok": false,
+"no_plano": true
+},
+"DISPLAY A6 PRO": {
+"certo": "DISPLAY A6 PRO",
+"conf": "alta",
+"pag": "17, 25, 45",
+"obs": "",
+"ok": true,
+"no_plano": true
+},
+"DISPLAY CHAO STAR WARS": {
+"certo": "DISPLAY CHAO STAR WARS",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"DISPLAY LKA": {
+"certo": "DISPLAY LKA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"DISPLAY MESA STAR WARS": {
+"certo": "DISPLAY MESA STAR WARS",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"DISPLAY NOZES": {
+"certo": "DISPLAY NOZES",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"DISPLAY OPERADOREAS 3 PECAS": {
+"certo": "DISPLAY 3 PECAS OPERADORAS",
+"conf": "baixa",
+"pag": "—",
+"obs": "Matriz tem os dois nomes; confirme se é o mesmo item.",
+"ok": false,
+"no_plano": false
+},
+"DISPLAY PARA MODELOS DE PRINCIPAIS SERIES A": {
+"certo": "DISPLAY PARA MODELOS DE PRINCIPAIS SERIES A",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"DISPLAY PROVA DA AGUA": {
+"certo": "DISPLAY AGUA",
+"conf": "média",
+"pag": "18, 23, 26",
+"obs": "Planograma chama de “Display Água” (exposição à prova d'água).",
+"ok": false,
+"no_plano": true
+},
+"DISPLAY X9 PRO": {
+"certo": "DISPLAY FIND X9 PRO",
+"conf": "alta",
+"pag": "34, 44",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"DOCUMENTACAO": {
+"certo": "DOCUMENTACAO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"DUMMY X9 PRO": {
+"certo": "DUMMY FIND X9 PRO",
+"conf": "média",
+"pag": "—",
+"obs": "Confirme se molde e dummy são a mesma peça.",
+"ok": false,
+"no_plano": false
+},
+"ECHO BUDS 2 PRO": {
+"certo": "FONE ENCO BUDS2 PRO",
+"conf": "média",
+"pag": "—",
+"obs": "Corrige ECHO → ENCO.",
+"ok": false,
+"no_plano": false
+},
+"FOLHA A4 6X": {
+"certo": "A4 A6X 5G",
+"conf": "baixa",
+"pag": "17",
+"obs": "Confirme se é A6x 4G ou 5G.",
+"ok": false,
+"no_plano": true
+},
+"FONTES": {
+"certo": "FONTES",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"INFORMACAO CLARO": {
+"certo": "FICHA INFORMATIVA - CLARO",
+"conf": "média",
+"pag": "10",
+"obs": "Planograma: “Ficha Informativa” (operadoras). Mantenha GRANDE/VIVO no fim se forem peças diferentes.",
+"ok": false,
+"no_plano": true
+},
+"INFORMACAO GRANDE CLARO": {
+"certo": "FICHA INFORMATIVA - CLARO - GRANDE",
+"conf": "média",
+"pag": "10",
+"obs": "Planograma: “Ficha Informativa” (operadoras). Mantenha GRANDE/VIVO no fim se forem peças diferentes.",
+"ok": false,
+"no_plano": true
+},
+"INFORMACAO GRANDE CLARO VIVO": {
+"certo": "FICHA INFORMATIVA - CLARO - GRANDE",
+"conf": "média",
+"pag": "10",
+"obs": "Planograma: “Ficha Informativa” (operadoras). Mantenha GRANDE/VIVO no fim se forem peças diferentes.",
+"ok": false,
+"no_plano": true
+},
+"IP 69": {
+"certo": "IP 69",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"MINI LIGHT BOX INFORMACAO": {
+"certo": "MINI LIGHT BOX INFORMACAO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"OPPO A5 5G": {
+"certo": "CELULAR DEMO A5 5G",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"OPPO LOGO LUMINOSO": {
+"certo": "LUMINOSO OPPO",
+"conf": "alta",
+"pag": "14, 24, 31",
+"obs": "Planograma: “Luminoso OPPO” / “Display Luminoso OPPO”.",
+"ok": false,
+"no_plano": true
+},
+"OPPO MES": {
+"certo": "OPPO MES",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"OPPO SHOUJI A5": {
+"certo": "CELULAR DEMO A5",
+"conf": "média",
+"pag": "—",
+"obs": "“Shouji” = celular em chinês.",
+"ok": false,
+"no_plano": false
+},
+"PELICULA ANTI BLUE LITE": {
+"certo": "PELICULA ANTI BLUE LITE",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"PELICULA ANTI SPY": {
+"certo": "PELICULA ANTI SPY",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"PELICULA HD LITE": {
+"certo": "PELICULA HD LITE",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"PELICULA MATTE LITE": {
+"certo": "PELICULA MATTE LITE",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"POLO FEMININA MC VISTA G": {
+"certo": "UNIFORME POLO FEMININO G",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"POLO FEMININA MC VISTA GG": {
+"certo": "UNIFORME POLO FEMININO GG",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"POLO MASCULINA VISTA GG": {
+"certo": "UNIFORME POLO MASCULINO GG",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"POTE A PROVA DA AGUA": {
+"certo": "DISPLAY AGUA",
+"conf": "média",
+"pag": "18, 23, 26",
+"obs": "Planograma chama de “Display Água” (exposição à prova d'água).",
+"ok": false,
+"no_plano": true
+},
+"RENO 13 5G CARTAO SPEC PAPEL": {
+"certo": "FICHA TECNICA RENO13 - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"RENO 13 5G TAG": {
+"certo": "TAG RENO13",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"RENO 13F CARTAO SPEC": {
+"certo": "FICHA TECNICA RENO13 F",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"RENO 13F TAG": {
+"certo": "TAG RENO13 F",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"RENO 14 CARTAO SPEC PAPEL": {
+"certo": "FICHA TECNICA RENO14 - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”. (material antigo: pág. 7 manda remover da exposição)",
+"ok": false,
+"no_plano": true
+},
+"RENO 14 TAG": {
+"certo": "TAG RENO14",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "material antigo: pág. 7 manda remover da exposição",
+"ok": false,
+"no_plano": true
+},
+"RENO 14F CARTAO SPEC": {
+"certo": "FICHA TECNICA RENO14 F",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”. (material antigo: pág. 7 manda remover da exposição)",
+"ok": false,
+"no_plano": true
+},
+"RENO 14F TAG": {
+"certo": "TAG RENO14 F",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "material antigo: pág. 7 manda remover da exposição",
+"ok": false,
+"no_plano": true
+},
+"RENO 14F CARTAO SPEC PAPEL": {
+"certo": "FICHA TECNICA RENO14 F - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”. (material antigo: pág. 7 manda remover da exposição)",
+"ok": false,
+"no_plano": true
+},
+"RENO 14F TAG CLARO": {
+"certo": "TAG RENO14 F - CLARO",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "material antigo: pág. 7 manda remover da exposição",
+"ok": false,
+"no_plano": true
+},
+"RENO 13 CARTAO SPEC": {
+"certo": "FICHA TECNICA RENO13",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"RENO 13 CARTAO SPEC PAPEL": {
+"certo": "FICHA TECNICA RENO13 - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"RENO 13 TAG": {
+"certo": "TAG RENO13",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"RENO 13F CARTAO SPEC PAPEL": {
+"certo": "FICHA TECNICA RENO13 F - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"RENO 14 TAG AMERICANAS": {
+"certo": "TAG RENO14 - AMERICANAS",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "material antigo: pág. 7 manda remover da exposição",
+"ok": false,
+"no_plano": true
+},
+"RENO 14F TAG AMERICANAS": {
+"certo": "TAG RENO14 F - AMERICANAS",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "material antigo: pág. 7 manda remover da exposição",
+"ok": false,
+"no_plano": true
+},
+"ROLO DE PAPEL PARDO": {
+"certo": "ROLO DE PAPEL PARDO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"ROLO DE PLASTICO BOLHA": {
+"certo": "ROLO DE PLASTICO BOLHA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"SACOLAS": {
+"certo": "SACOLAS",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"SACOLAS NOZES": {
+"certo": "SACOLAS NOZES",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"SHOUJIN A5": {
+"certo": "CELULAR DEMO A5",
+"conf": "média",
+"pag": "—",
+"obs": "“Shouji” = celular em chinês.",
+"ok": false,
+"no_plano": false
+},
+"SHOUJIN A5 5G": {
+"certo": "CELULAR DEMO A5 5G",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"SHOUJIN A5 PRO": {
+"certo": "CELULAR DEMO A5 PRO",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"SHOUJIN OPPO A6 PRO AZUL": {
+"certo": "CELULAR DEMO A6 PRO AZUL",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"SHOUJIN OPPO A6 PRO ROSA": {
+"certo": "CELULAR DEMO A6 PRO ROSA",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"SUPORTE DE CELULAR VERDE": {
+"certo": "SUPORTE DE CELULAR VERDE",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"TAMPINHA": {
+"certo": "TAMPINHA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"UNIFORME POLO FEMININO G": {
+"certo": "UNIFORME POLO FEMININO G",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"UNIFORME POLO FEMININO M": {
+"certo": "UNIFORME POLO FEMININO M",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"UNIFORME POLO FEMININO P": {
+"certo": "UNIFORME POLO FEMININO P",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"UNIFORME POLO MASCULINO G": {
+"certo": "UNIFORME POLO MASCULINO G",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"UNIFORME POLO MASCULINO GG": {
+"certo": "UNIFORME POLO MASCULINO GG",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"UNIFORME POLO MASCULINO M": {
+"certo": "UNIFORME POLO MASCULINO M",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"UNIFORME POLO MASCULINO P": {
+"certo": "UNIFORME POLO MASCULINO P",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"UNIFORME POLO MASCULINO XG": {
+"certo": "UNIFORME POLO MASCULINO XG",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"TAG PROVA DA AGUA": {
+"certo": "TAG DISPLAY AGUA",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"A5 4G TAG": {
+"certo": "TAG A5 4G",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"DISPLAY FLYER": {
+"certo": "DISPLAY FLYER",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"CAMISA SOCIAL G": {
+"certo": "CAMISA SOCIAL G",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAMISA SOCIAL GG": {
+"certo": "CAMISA SOCIAL GG",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAMISA SOCIAL M": {
+"certo": "CAMISA SOCIAL M",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAMISA SOCIAL P": {
+"certo": "CAMISA SOCIAL P",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"PILAR OPPO LUMINOSO": {
+"certo": "TORRE OPPO",
+"conf": "alta",
+"pag": "10, 14",
+"obs": "Planograma chama o pilar luminoso de “Torre OPPO”.",
+"ok": false,
+"no_plano": true
+},
+"A6 CARTAO SPEC": {
+"certo": "FICHA TECNICA A6",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A6 CARTAO SPEC PAPEL": {
+"certo": "FICHA TECNICA A6 - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A6 TAG": {
+"certo": "TAG A6",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A6 TAG AMERICANAS": {
+"certo": "TAG A6 - AMERICANAS",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A6 A4": {
+"certo": "A4 A6",
+"conf": "alta",
+"pag": "17, 25, 34",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A6K CARTAO SPEC": {
+"certo": "FICHA TECNICA A6K",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A6K CARTAO SPEC PAPEL": {
+"certo": "FICHA TECNICA A6K - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A6K TAG": {
+"certo": "TAG A6K",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A6K TAG AMERICNAS": {
+"certo": "TAG A6K - AMERICANAS",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A6X 5G CARTAO SPEC": {
+"certo": "FICHA TECNICA A6X 5G",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A6X 5G TAG": {
+"certo": "TAG A6X 5G",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A6X 5G TAG AMERICANAS": {
+"certo": "TAG A6X 5G - AMERICANAS",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A60 TAG": {
+"certo": "TAG A60",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"RENO 13 TAG CLARO": {
+"certo": "TAG RENO13 - CLARO",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"RENO 14 TAG CLARO": {
+"certo": "TAG RENO14 - CLARO",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "material antigo: pág. 7 manda remover da exposição",
+"ok": false,
+"no_plano": true
+},
+"A5 5G TAG CLARO": {
+"certo": "TAG A5 5G - CLARO",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"RENO 13 CARTAO SPEC CLARO": {
+"certo": "FICHA TECNICA RENO13 - CLARO",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A60 CARTAO SPEC PAPEL": {
+"certo": "FICHA TECNICA A60 - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"A40 TAG AMERICANAS": {
+"certo": "TAG A40 - AMERICANAS",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"RENO 13F TAG CLARO": {
+"certo": "TAG RENO13 F - CLARO",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"FONTE OPPO LOGO LUMINOSO": {
+"certo": "FONTE OPPO LOGO LUMINOSO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"DISPLAY A4 LUMINOSO": {
+"certo": "A4 LUMINOSO OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "Não aparece com esse nome no planograma; só padroniza.",
+"ok": false,
+"no_plano": false
+},
+"TESTEIRA PEQUENA PARA BALCAO": {
+"certo": "TESTEIRA OPPO INTERNA",
+"conf": "média",
+"pag": "31, 33",
+"obs": "Americanas: testeira interna (pequena) e externa (grande).",
+"ok": false,
+"no_plano": true
+},
+"CHAVEIROS": {
+"certo": "CHAVEIRO OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"RENO 14 CARTAO SPEC": {
+"certo": "FICHA TECNICA RENO14",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”. (material antigo: pág. 7 manda remover da exposição)",
+"ok": false,
+"no_plano": true
+},
+"A5 PRO 5G CARTAO SPEC": {
+"certo": "FICHA TECNICA A5 PRO",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”. (material antigo: pág. 7 manda remover da exposição)",
+"ok": false,
+"no_plano": true
+},
+"A6 FLYER": {
+"certo": "FLYER A6",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"ECO CLIPS 2": {
+"certo": "FONE ENCO CLIP2",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"BUBBLE": {
+"certo": "OPPO BUBBLE",
+"conf": "média",
+"pag": "17",
+"obs": "Produto/brinde Bubble (não confundir com Display Bubble).",
+"ok": false,
+"no_plano": true
+},
+"MAQUINA DE PELICULA": {
+"certo": "MAQUINA DE PELICULA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"OPPO LOGO": {
+"certo": "LUMINOSO OPPO",
+"conf": "alta",
+"pag": "14, 24, 31",
+"obs": "Planograma: “Luminoso OPPO” / “Display Luminoso OPPO”.",
+"ok": false,
+"no_plano": true
+},
+"PILLAR OPPO": {
+"certo": "TORRE OPPO",
+"conf": "alta",
+"pag": "10, 14",
+"obs": "Planograma chama o pilar luminoso de “Torre OPPO”.",
+"ok": false,
+"no_plano": true
+},
+"ALARME STRONG": {
+"certo": "ALARME OPPO STRONG",
+"conf": "alta",
+"pag": "19, 51, 52",
+"obs": "Planograma: “Alarme OPPO – Strong”.",
+"ok": false,
+"no_plano": true
+},
+"CABO DE ALARME": {
+"certo": "CABO DE ALARME",
+"conf": "alta",
+"pag": "49, 51",
+"obs": "",
+"ok": true,
+"no_plano": true
+},
+"RENO 13 SERIES": {
+"certo": "RENO 13 SERIES",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"ACRILICO P/ A4": {
+"certo": "ACRILICO A4 OPPO",
+"conf": "alta",
+"pag": "14",
+"obs": "Planograma: “A4 OPPO” (o acrílico de mesa que segura o A4).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS RENO13F 5G PARTE CIMA": {
+"certo": "CANVAS SUPERIOR RENO13 F",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Linha antiga (não aparece nos materiais vigentes).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS RENO13 PARTE BAIXO 1.6": {
+"certo": "CANVAS INFERIOR 1.6M RENO13",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Linha antiga (não aparece nos materiais vigentes).",
+"ok": false,
+"no_plano": true
+},
+"MOLDE OPPO FIND X9": {
+"certo": "DUMMY FIND X9 PRO",
+"conf": "média",
+"pag": "—",
+"obs": "Confirme se molde e dummy são a mesma peça.",
+"ok": false,
+"no_plano": false
+},
+"DUMMY FIND X9 PRO": {
+"certo": "DUMMY FIND X9 PRO",
+"conf": "média",
+"pag": "—",
+"obs": "Confirme se molde e dummy são a mesma peça.",
+"ok": true,
+"no_plano": false
+},
+"TESTEIRA GRANDE": {
+"certo": "TESTEIRA OPPO EXTERNA",
+"conf": "média",
+"pag": "31, 33",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"CANVAS RENO 14 PONTO FRIO": {
+"certo": "CANVAS RENO 14 PONTO FRIO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CANVAS RENO11 5G F PARTE CIMA": {
+"certo": "CANVAS SUPERIOR RENO11 F",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Linha antiga (não aparece nos materiais vigentes).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS RENO 13F PARTE CIMA": {
+"certo": "CANVAS SUPERIOR RENO13 F",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Linha antiga (não aparece nos materiais vigentes).",
+"ok": false,
+"no_plano": true
+},
+"RENO 13F CASAS BAHIA BAIXO": {
+"certo": "RENO 13F CASAS BAHIA BAIXO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CANVAS RENO 13F BAIXO": {
+"certo": "CANVAS INFERIOR RENO13 F",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Linha antiga (não aparece nos materiais vigentes).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS RENO13 PARTE CIMA CASAS BAHIA": {
+"certo": "CANVAS SUPERIOR RENO13 - CASAS BAHIA",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Linha antiga (não aparece nos materiais vigentes).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS RENO13 CASAS BAHIA BAIXO": {
+"certo": "CANVAS INFERIOR RENO13 - CASAS BAHIA",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Linha antiga (não aparece nos materiais vigentes).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS RENO13 CASAS BAHIA CIMA": {
+"certo": "CANVAS SUPERIOR RENO13 - CASAS BAHIA",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Linha antiga (não aparece nos materiais vigentes).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS RENO11F PARTE CIMA": {
+"certo": "CANVAS SUPERIOR RENO11 F",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Linha antiga (não aparece nos materiais vigentes).",
+"ok": false,
+"no_plano": true
+},
+"LOGO RENO16 LED": {
+"certo": "LUMINOSO RENO16",
+"conf": "alta",
+"pag": "17, 18, 25",
+"obs": "Planograma: “Luminoso Reno16”. Se tiver tamanhos diferentes, manter “- GRANDE / - MEDIO / - PEQUENO” no fim.",
+"ok": false,
+"no_plano": true
+},
+"A4 LUMINOSO": {
+"certo": "A4 LUMINOSO OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "Não aparece com esse nome no planograma; só padroniza.",
+"ok": false,
+"no_plano": false
+},
+"OLLIE": {
+"certo": "OLLIE",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"FONTE MESA": {
+"certo": "FONTE MESA",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"DISPLAY 3 PECAS": {
+"certo": "DISPLAY 3 PECAS OPERADORAS",
+"conf": "baixa",
+"pag": "—",
+"obs": "Matriz tem os dois nomes; confirme se é o mesmo item.",
+"ok": false,
+"no_plano": false
+},
+"BUDS 3 PRO": {
+"certo": "FONE ENCO BUDS3 PRO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"ALARME 8 PORTAS": {
+"certo": "CENTRAL DE ALARME 8 PORTAS",
+"conf": "média",
+"pag": "—",
+"obs": "Mesmo item em chinês (8口防盗器 / 8路报警集线器).",
+"ok": false,
+"no_plano": false
+},
+"CORDAO CRACHA": {
+"certo": "CORDAO CRACHA OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"FONTE GVE": {
+"certo": "FONTE GVE",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"TAMPA MESA": {
+"certo": "TAMPA MESA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAIXA PRESENTE VERDE": {
+"certo": "CAIXA DE PRESENTE VERDE",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"BUBBLES": {
+"certo": "OPPO BUBBLE",
+"conf": "média",
+"pag": "17",
+"obs": "Produto/brinde Bubble (não confundir com Display Bubble).",
+"ok": false,
+"no_plano": true
+},
+"FONTE LOGO": {
+"certo": "FONTE LOGO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CABO DVE": {
+"certo": "CABO DVE",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"AGENDA OPPO": {
+"certo": "AGENDA OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"CANVAS RENO 14 PONTO FRIO BAIXO": {
+"certo": "CANVAS INFERIOR RENO14 - PONTO FRIO",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"CANVAS RENO14 BAIXO": {
+"certo": "CANVAS INFERIOR RENO14",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M. Material antigo (pág. 7: remover da exposição).",
+"ok": false,
+"no_plano": true
+},
+"BANNER VENTO FINANCEIRO": {
+"certo": "BANNER VENTO FINANCEIRO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"TAG A6K": {
+"certo": "TAG A6K",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": true,
+"no_plano": true
+},
+"TAG A6X 5G": {
+"certo": "TAG A6X 5G",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": true,
+"no_plano": true
+},
+"TAG A6X 4G": {
+"certo": "TAG A6X 4G",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": true,
+"no_plano": true
+},
+"TAG A6": {
+"certo": "TAG A6",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": true,
+"no_plano": true
+},
+"FLYER OPPO NOVOS MODELOS": {
+"certo": "FLYER OPPO NOVOS MODELOS",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CARTAO SPEC PAPEL OPPO RENO14 5G": {
+"certo": "FICHA TECNICA RENO14 - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”. (material antigo: pág. 7 manda remover da exposição)",
+"ok": false,
+"no_plano": true
+},
+"CARTAO SPEC PAPEL A6K": {
+"certo": "FICHA TECNICA A6K - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"CARTAO SPEC PAPEL A6PRO 5G": {
+"certo": "FICHA TECNICA A6 PRO - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"CARTAO SPEC PAPEL A6X 5G": {
+"certo": "FICHA TECNICA A6X 5G - PAPEL",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"CARTAO SPEC A60": {
+"certo": "FICHA TECNICA A60",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"TAG AMERICANAS A6X": {
+"certo": "TAG A6X 5G - AMERICANAS",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"BEXIGA VERDE": {
+"certo": "BEXIGA VERDE",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"OPPO RENO 16 F 5G": {
+"certo": "CELULAR DEMO RENO16 F",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"TAMPA TRASEIRA": {
+"certo": "AMOSTRA PROMOTOR RENO16 F - TRASEIRA",
+"conf": "média",
+"pag": "6, 48",
+"obs": "Confira se é a peça traseira da amostra Roxo Fantasia.",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE BAIXO 1.6 RENO 16": {
+"certo": "CANVAS INFERIOR 1.6M RENO16 SERIES",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE CIMA 0.7 RENO 16": {
+"certo": "CANVAS SUPERIOR 0.7M RENO16 SERIES",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE CIMA 0.8 RENO 16": {
+"certo": "CANVAS SUPERIOR 0.8M RENO16 SERIES",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE BAIXO 0.8 RENO 16": {
+"certo": "CANVAS INFERIOR 0.8M RENO16 SERIES",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"PLACA DE PRECO": {
+"certo": "ACRILICO DE PRECO",
+"conf": "média",
+"pag": "17, 25",
+"obs": "Se for de Casas Bahia/Ponto Frio é 85x115mm; Magalu é 85x105mm.",
+"ok": false,
+"no_plano": true
+},
+"DISPLAY DE MESA RENO 16": {
+"certo": "DISPLAY RENO16 F ROXO FANTASIA",
+"conf": "alta",
+"pag": "4, 6",
+"obs": "A foto desse item é o display “Reno16 F – Nova cor Roxo Fantasia” (comunicação especial).",
+"ok": false,
+"no_plano": true
+},
+"TAMPA FRONTAL DO APARELHO REAL": {
+"certo": "AMOSTRA PROMOTOR RENO16 F - FRENTE",
+"conf": "alta",
+"pag": "6, 48",
+"obs": "Planograma pág. 48: a amostra do promotor tem 2 peças (frente com a ficha e a traseira que imita o celular).",
+"ok": false,
+"no_plano": true
+},
+"TAG DO BLACK": {
+"certo": "TAG BLACK FRIDAY OFERTA",
+"conf": "alta",
+"pag": "5, 6",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"TAG RENO 16": {
+"certo": "TAG RENO16 SERIES",
+"conf": "alta",
+"pag": "10, 17",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE BAIXO 1.2 RENO 16": {
+"certo": "CANVAS INFERIOR 1.2M RENO16 SERIES",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"A4 MAGALU DA BLACK": {
+"certo": "A4 BLACK FRIDAY - MAGALU",
+"conf": "alta",
+"pag": "5",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"DISPLAY U PARA OPERADORAS": {
+"certo": "DISPLAY U OPERADORAS",
+"conf": "média",
+"pag": "9",
+"obs": "Suporte em U das operadoras. Não juntar com “DISPLAY OPERADORA” (outro produto, display AI Eraser).",
+"ok": false,
+"no_plano": true
+},
+"A4 AMERICANAS DA BLACK": {
+"certo": "A4 BLACK FRIDAY - AMERICANAS",
+"conf": "alta",
+"pag": "5",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE CIMA 0.8 A6 PRO": {
+"certo": "CANVAS SUPERIOR 0.8M A6 PRO",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE BAIXO 0.8 A6 PRO": {
+"certo": "CANVAS INFERIOR 0.8M A6 PRO",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"CABO TIPO C": {
+"certo": "CABO TIPO C",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"SUPORTE DE FIXACAO": {
+"certo": "SUPORTE DE FIXACAO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"TAG CLARO": {
+"certo": "TAG CLARO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"RENO 13 5G CARTAO SPEC": {
+"certo": "FICHA TECNICA RENO13",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"RENO 13F CARTAO SPEC CLARO": {
+"certo": "FICHA TECNICA RENO13 F - CLARO",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"FONTE PILAR OPPO LUMINOSO": {
+"certo": "FONTE PILAR OPPO LUMINOSO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"ENCO BUDS 3 PRO": {
+"certo": "FONE ENCO BUDS3 PRO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"PELICULA": {
+"certo": "PELICULA",
+"conf": "baixa",
+"pag": "—",
+"obs": "Genérico: diga qual tipo (ANTI BLUE / ANTI SPY / HD / MATTE).",
+"ok": true,
+"no_plano": false
+},
+"SHOUJIN OPPO RENO 16F": {
+"certo": "CELULAR DEMO RENO16 F",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CANETA": {
+"certo": "CANETA OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CHAVEIRO": {
+"certo": "CHAVEIRO OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"OPPO PHONE DISPLAY KIT": {
+"certo": "DISPLAY KIT",
+"conf": "alta",
+"pag": "10, 14",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"TAG PRECO": {
+"certo": "ACRILICO DE PRECO",
+"conf": "média",
+"pag": "17, 25",
+"obs": "Se for de Casas Bahia/Ponto Frio é 85x115mm; Magalu é 85x105mm.",
+"ok": false,
+"no_plano": true
+},
+"CARDERNO OPPO": {
+"certo": "AGENDA OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"OPPO RENO LOGO LUMINOSO (GRANDE)": {
+"certo": "LUMINOSO RENO - GRANDE",
+"conf": "média",
+"pag": "—",
+"obs": "Luminoso “Reno” sem número de linha: confirme se é Reno14 ou Reno16.",
+"ok": false,
+"no_plano": false
+},
+"PANFLETOS": {
+"certo": "PANFLETOS",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CARTAO SPEC OPPO RENO 16F": {
+"certo": "FICHA TECNICA RENO16 F",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"CARTAO SPE OPPO A6X 4G": {
+"certo": "FICHA TECNICA A6X 4G",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"CARTAO SPEC OPPO A6K": {
+"certo": "FICHA TECNICA A6K",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"CARTAO SPEC OPPO A6X 5G": {
+"certo": "FICHA TECNICA A6X 5G",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"CARTAO SPEC OPPO A6 PRO 5G": {
+"certo": "FICHA TECNICA A6 PRO",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"CARTAO SPEC OPPO A6 4G": {
+"certo": "FICHA TECNICA A6",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"TAG OPPO A6": {
+"certo": "TAG A6",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"TAG OPPO A6X 5G": {
+"certo": "TAG A6X 5G",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"TAG OPPO A6X 4G": {
+"certo": "TAG A6X 4G",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"TAG OPPO A6 PRO 5G": {
+"certo": "TAG A6 PRO",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"OPPO RENO 16F LOGO LUMINOSO (PEQUENO)": {
+"certo": "LUMINOSO RENO16 - PEQUENO",
+"conf": "alta",
+"pag": "17, 18, 25",
+"obs": "Planograma: “Luminoso Reno16”. Se tiver tamanhos diferentes, manter “- GRANDE / - MEDIO / - PEQUENO” no fim.",
+"ok": false,
+"no_plano": true
+},
+"ACRILICO A4": {
+"certo": "ACRILICO A4 OPPO",
+"conf": "alta",
+"pag": "14",
+"obs": "Planograma: “A4 OPPO” (o acrílico de mesa que segura o A4).",
+"ok": false,
+"no_plano": true
+},
+"FOLHA A4 OPPO A6 PRO 5G": {
+"certo": "A4 A6 PRO",
+"conf": "alta",
+"pag": "17, 25, 34",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"FOLHA A4 OPPO A6 4G": {
+"certo": "A4 A6",
+"conf": "alta",
+"pag": "17, 25, 34",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"FOLHA A4 OPPO A6X 4G": {
+"certo": "A4 A6X 4G",
+"conf": "alta",
+"pag": "17, 25, 34",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"FOLHA A4 OPPO ENCO CLIP2": {
+"certo": "A4 ENCO CLIP2",
+"conf": "alta",
+"pag": "17, 25, 34",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"TAG APROVA D' AGUA": {
+"certo": "TAG DISPLAY AGUA",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CENTRAL DE ALARME ANTI ROUBO": {
+"certo": "CENTRAL DE ALARME 8 PORTAS",
+"conf": "média",
+"pag": "—",
+"obs": "Mesmo item em chinês (8口防盗器 / 8路报警集线器).",
+"ok": false,
+"no_plano": false
+},
+"DISPLAY DE FONE OPPO CLIP 2": {
+"certo": "ALARME PARA FONES - BASE",
+"conf": "média",
+"pag": "50",
+"obs": "Base branca com alarme para fone (pág. 50). Pela foto em DF é essa peça.",
+"ok": false,
+"no_plano": true
+},
+"SPEC DO OPPO BUBBLE": {
+"certo": "FICHA TECNICA BUBBLE",
+"conf": "alta",
+"pag": "17",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"SUPORTE DE INFORMACAO (PARA MESA DE EXPERIENCIENCIA)": {
+"certo": "DISPLAY FICHA TECNICA",
+"conf": "alta",
+"pag": "19, 27",
+"obs": "Planograma: “Displays para fichas técnicas”.",
+"ok": false,
+"no_plano": true
+},
+"SUPORTE VERDE PARA CELULAR": {
+"certo": "SUPORTE DE CELULAR VERDE",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CAIXA LUMINOSO": {
+"certo": "CAIXA LUMINOSO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"SUPORTE PARA PRECOS": {
+"certo": "ACRILICO DE PRECO",
+"conf": "média",
+"pag": "17, 25",
+"obs": "Se for de Casas Bahia/Ponto Frio é 85x115mm; Magalu é 85x105mm.",
+"ok": false,
+"no_plano": true
+},
+"TESTEIRA MEDIA": {
+"certo": "TESTEIRA OPPO MEDIA",
+"conf": "baixa",
+"pag": "—",
+"obs": "Planograma só cita interna/externa.",
+"ok": false,
+"no_plano": false
+},
+"HUB DE ALARME 8 ENTRADAS": {
+"certo": "CENTRAL DE ALARME 8 PORTAS",
+"conf": "baixa",
+"pag": "49",
+"obs": "A foto em MT parece o HOST LHT do alarme para fones (pág. 49), não a central de 8 portas da Matriz.",
+"ok": false,
+"no_plano": true
+},
+"DISPLAY DE MESA RENO16": {
+"certo": "DISPLAY RENO16 F ROXO FANTASIA",
+"conf": "alta",
+"pag": "4, 6",
+"obs": "A foto desse item é o display “Reno16 F – Nova cor Roxo Fantasia” (comunicação especial).",
+"ok": false,
+"no_plano": true
+},
+"TAMPA FRONTAL RENO 16": {
+"certo": "AMOSTRA PROMOTOR RENO16 F - FRENTE",
+"conf": "alta",
+"pag": "6, 48",
+"obs": "Planograma pág. 48: a amostra do promotor tem 2 peças (frente com a ficha e a traseira que imita o celular).",
+"ok": false,
+"no_plano": true
+},
+"CABO ALARME": {
+"certo": "CABO DE ALARME",
+"conf": "alta",
+"pag": "49, 51",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE CIMA 1.6 RENO 16": {
+"certo": "CANVAS SUPERIOR 1.6M RENO16 SERIES",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"CANVANS PARTE DE BAIXO 0.7 RENO 16": {
+"certo": "CANVAS INFERIOR 0.7M RENO16 SERIES",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"CANVAS PARTE DE CIMA 1.2 RENO 16": {
+"certo": "CANVAS SUPERIOR 1.2M RENO16 SERIES",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"SUPORTE DE CELULAR": {
+"certo": "SUPORTE DE CELULAR VERDE",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"SUPORTE VITRINE OPPO AMERICANAS": {
+"certo": "SUPORTE VITRINE OPPO AMERICANAS",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"PILAR OPPO LED": {
+"certo": "TORRE OPPO",
+"conf": "alta",
+"pag": "10, 14",
+"obs": "Planograma chama o pilar luminoso de “Torre OPPO”.",
+"ok": false,
+"no_plano": true
+},
+"OPPO DESKTOP A4": {
+"certo": "A4 LUMINOSO OPPO",
+"conf": "média",
+"pag": "—",
+"obs": "Pela foto em MA é o A4 luminoso verde, não o acrílico.",
+"ok": false,
+"no_plano": false
+},
+"CAIXA DE SOM": {
+"certo": "CAIXA DE SOM (BRINDE)",
+"conf": "baixa",
+"pag": "—",
+"obs": "Em DF é a caixa de som brinde. Em MA a foto mostra caixas cinzas: confira se é o mesmo item.",
+"ok": false,
+"no_plano": false
+},
+"CARTAO NFC MARINA SENA": {
+"certo": "CARTAO NFC MARINA SENA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"DISPLAY A4 DE ACRILICO": {
+"certo": "ACRILICO A4 OPPO",
+"conf": "alta",
+"pag": "14",
+"obs": "Planograma: “A4 OPPO” (o acrílico de mesa que segura o A4).",
+"ok": false,
+"no_plano": true
+},
+"ACRILICO DE PRECO MAGALU": {
+"certo": "ACRILICO DE PRECO 85X105 - MAGALU",
+"conf": "alta",
+"pag": "17",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"DISPLAY BUBBLE": {
+"certo": "DISPLAY BUBBLE",
+"conf": "média",
+"pag": "17, 34",
+"obs": "Em MA “OPPO BUBBLE” está como GIFT: confirme se é o display ou o produto Bubble.",
+"ok": true,
+"no_plano": true
+},
+"BRINCO ENCOCLIP2": {
+"certo": "FONE ENCO CLIP2",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CAMISA CHAMPIONS LEAGUE": {
+"certo": "CAMISA CHAMPIONS",
+"conf": "baixa",
+"pag": "—",
+"obs": "Em MA a foto mostra uma camisa preta OPPO, e a Champions é azul: confira.",
+"ok": false,
+"no_plano": false
+},
+"BOLSA CHAMPIONS LEAGUE": {
+"certo": "BOLSA CHAMPIONS",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"TENDAS DA OPPO 3X3M": {
+"certo": "TENDA OPPO 3X3M",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"GIIFT BOX OPPO": {
+"certo": "CAIXA DE PRESENTE OPPO",
+"conf": "baixa",
+"pag": "—",
+"obs": "Confirme a cor.",
+"ok": false,
+"no_plano": false
+},
+"MATERIAL CLARO": {
+"certo": "MATERIAL CLARO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"PLACA LUMINOSA RENO16 F": {
+"certo": "LUMINOSO RENO16",
+"conf": "alta",
+"pag": "17, 18, 25",
+"obs": "Planograma: “Luminoso Reno16”. Se tiver tamanhos diferentes, manter “- GRANDE / - MEDIO / - PEQUENO” no fim.",
+"ok": false,
+"no_plano": true
+},
+"LETREIRO DE CHAO RENO 14F": {
+"certo": "LETREIRO DE CHAO RENO 14F",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"INFLAVEL COLUNA": {
+"certo": "COLUNA INFLAVEL",
+"conf": "média",
+"pag": "—",
+"obs": "Coluna inflável verde OPPO (mesma de DF).",
+"ok": false,
+"no_plano": false
+},
+"MOTOR INFLAVEL 110V": {
+"certo": "MOTOR INFLAVEL 110V",
+"conf": "média",
+"pag": "—",
+"obs": "Blower/ventilador do inflável.",
+"ok": true,
+"no_plano": false
+},
+"MOTOR INFLAVEL 220V": {
+"certo": "MOTOR INFLAVEL 220V",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"CANVAS MARINA SENA MESA 1.8M": {
+"certo": "CANVAS MARINA SENA MESA 1.8M",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"SPEC CARD A6X 5G": {
+"certo": "FICHA TECNICA A6X 5G",
+"conf": "alta",
+"pag": "8, 10, 14",
+"obs": "Planograma chama o cartão spec de “Ficha Técnica”.",
+"ok": false,
+"no_plano": true
+},
+"ETIQUETA IP69": {
+"certo": "ETIQUETA IP69",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"DISPLAY OPPO A6 PRO": {
+"certo": "DISPLAY A6 PRO",
+"conf": "alta",
+"pag": "17, 25, 45",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"DISPLAY OPPO RENO16 SERIES": {
+"certo": "DISPLAY RENO16 SERIES (NFC)",
+"conf": "média",
+"pag": "4, 46, 47",
+"obs": "Display com cartões NFC da linha Reno16.",
+"ok": false,
+"no_plano": true
+},
+"TENDA OPPO 1.3M": {
+"certo": "TENDA OPPO 1.3M",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"ALARMES DE MESA OPPO": {
+"certo": "ALARME OPPO STRONG",
+"conf": "baixa",
+"pag": "19, 51, 52",
+"obs": "Confirme se é o alarme Strong. Em MA a foto é a caixa do alarme EASTOPS (防盗报警器).",
+"ok": false,
+"no_plano": true
+},
+"FONTES DE ALIMENTACAO": {
+"certo": "FONTES DE ALIMENTACAO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"OPPO 1 TO 8 5.5V 10A": {
+"certo": "FONTE CENTRAL DE ALARME 8 PORTAS",
+"conf": "baixa",
+"pag": "—",
+"obs": "Parece a fonte (1 para 8, 5.5V 10A) e não a central: confirme.",
+"ok": false,
+"no_plano": false
+},
+"UNIFORMES OPPO RENO SERIES XG MASCULINA": {
+"certo": "UNIFORMES OPPO RENO SERIES XG MASCULINA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"UNIFORMES OPPO RENO SERIES XG FEMININA": {
+"certo": "UNIFORMES OPPO RENO SERIES XG FEMININA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"UNIFORMES OPPO RENO SERIES PP MASCULINA": {
+"certo": "UNIFORMES OPPO RENO SERIES PP MASCULINA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"UNIFORMES OPPO RENO SERIES G FEMININA": {
+"certo": "UNIFORMES OPPO RENO SERIES G FEMININA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"UNIFORMES OPPO RENO SERIES GG FEMININA": {
+"certo": "UNIFORMES OPPO RENO SERIES GG FEMININA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"UNIFORMES OPPO RENO SERIES PP FEMININA": {
+"certo": "UNIFORMES OPPO RENO SERIES PP FEMININA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"OPPO A6 PRO": {
+"certo": "CELULAR DEMO A6 PRO",
+"conf": "baixa",
+"pag": "—",
+"obs": "Em MA está como GIFT com 22 entradas: confirme o que é.",
+"ok": false,
+"no_plano": false
+},
+"OPPO RENO16F": {
+"certo": "CELULAR DEMO RENO16 F",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"OPPO BUBBLE": {
+"certo": "DISPLAY BUBBLE",
+"conf": "média",
+"pag": "17, 34",
+"obs": "Em MA “OPPO BUBBLE” está como GIFT: confirme se é o display ou o produto Bubble.",
+"ok": false,
+"no_plano": true
+},
+"OPPO ENCOCLIP2": {
+"certo": "FONE ENCO CLIP2",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"OPPO ENCOBUDS 3 PRO": {
+"certo": "FONE ENCO BUDS3 PRO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"OPPO RENO13F": {
+"certo": "CELULAR DEMO RENO13 F",
+"conf": "baixa",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"TAMPA FRONTAL DO RENO16 F": {
+"certo": "AMOSTRA PROMOTOR RENO16 F - FRENTE",
+"conf": "alta",
+"pag": "6, 48",
+"obs": "Planograma pág. 48: a amostra do promotor tem 2 peças (frente com a ficha e a traseira que imita o celular).",
+"ok": false,
+"no_plano": true
+},
+"BALOES OPPO": {
+"certo": "BEXIGA OPPO",
+"conf": "baixa",
+"pag": "—",
+"obs": "Confirme a cor.",
+"ok": false,
+"no_plano": false
+},
+"OPPO A6X": {
+"certo": "CELULAR DEMO A6X",
+"conf": "baixa",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"A4 TOTEM": {
+"certo": "ACRILICO A4 OPPO",
+"conf": "alta",
+"pag": "14",
+"obs": "Pela foto em DF é o acrílico de mesa que segura o A4 (“A4 OPPO” no planograma). Conferido com a foto do ACRILICO P/ A4 da Matriz.",
+"ok": false,
+"no_plano": true
+},
+"LETRA OPPO": {
+"certo": "LETRA OPPO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"PILAR OPPO": {
+"certo": "TORRE OPPO",
+"conf": "alta",
+"pag": "10, 14",
+"obs": "Planograma chama o pilar luminoso de “Torre OPPO”.",
+"ok": false,
+"no_plano": true
+},
+"LED-RENO (P)": {
+"certo": "LUMINOSO RENO - PEQUENO",
+"conf": "média",
+"pag": "—",
+"obs": "Luminoso “Reno” sem número de linha: confirme se é Reno14 ou Reno16.",
+"ok": false,
+"no_plano": false
+},
+"(P)ZHUQUE RENO 16": {
+"certo": "(P)ZHUQUE RENO 16",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"LED - RENO (G)": {
+"certo": "LUMINOSO RENO - GRANDE",
+"conf": "média",
+"pag": "—",
+"obs": "Luminoso “Reno” sem número de linha: confirme se é Reno14 ou Reno16.",
+"ok": false,
+"no_plano": false
+},
+"(G)ZHUQUE RENO 16": {
+"certo": "(G)ZHUQUE RENO 16",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CABO ANTIFURTO": {
+"certo": "CABO DE ALARME",
+"conf": "alta",
+"pag": "49, 51",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"KIT ANTIFURTO": {
+"certo": "KIT ANTIFURTO",
+"conf": "alta",
+"pag": "—",
+"obs": "Corrige “ANTIFRUTO”.",
+"ok": true,
+"no_plano": false
+},
+"ANTI FURTO - ENCO": {
+"certo": "ALARME PARA FONES - DISPLAY ACRILICO",
+"conf": "média",
+"pag": "49",
+"obs": "Caixa de acrílico com alarme para fone (pág. 49). Pela foto em DF é essa peça.",
+"ok": false,
+"no_plano": true
+},
+"ANTIFURTO - CLIP 2": {
+"certo": "ALARME PARA FONES - BASE",
+"conf": "média",
+"pag": "50",
+"obs": "Base branca com alarme para fone (pág. 50). Pela foto em DF é essa peça.",
+"ok": false,
+"no_plano": true
+},
+"PRECIFICADOR - MAGALU": {
+"certo": "ACRILICO DE PRECO 85X105 - MAGALU",
+"conf": "alta",
+"pag": "17",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"SUPORTE DE FICHA TECNICA": {
+"certo": "DISPLAY FICHA TECNICA",
+"conf": "alta",
+"pag": "19, 27",
+"obs": "Planograma: “Displays para fichas técnicas”.",
+"ok": false,
+"no_plano": true
+},
+"DISPLAY OPERADORA - U": {
+"certo": "DISPLAY U OPERADORAS",
+"conf": "média",
+"pag": "9",
+"obs": "Suporte em U das operadoras. Não juntar com “DISPLAY OPERADORA” (outro produto, display AI Eraser).",
+"ok": false,
+"no_plano": true
+},
+"DISPLAY OPERADORA": {
+"certo": "DISPLAY OPERADORA AI ERASER",
+"conf": "baixa",
+"pag": "—",
+"obs": "Pela foto é o display “AI Eraser 2.0”; confirme o nome.",
+"ok": false,
+"no_plano": false
+},
+"LED OPERADORA": {
+"certo": "LED OPERADORA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"TENDA INFLAVEL 5M": {
+"certo": "TENDA INFLAVEL 5M",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"PORTAL 5M": {
+"certo": "PORTAL 5M",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"PORTAL 3M": {
+"certo": "PORTAL 3M",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"COLUNA": {
+"certo": "COLUNA INFLAVEL",
+"conf": "média",
+"pag": "—",
+"obs": "Coluna inflável verde OPPO (foto em DF).",
+"ok": false,
+"no_plano": false
+},
+"OLLIE 3M": {
+"certo": "OLLIE 3M",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"OLLIE 5M": {
+"certo": "OLLIE 5M",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"OLLIE 2M (COM BATERIA)": {
+"certo": "OLLIE 2M (COM BATERIA)",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"TURBINA 220V": {
+"certo": "MOTOR INFLAVEL 220V",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"GUARDA SOL": {
+"certo": "GUARDA-SOL OPPO",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"TORRE DE AGUA": {
+"certo": "DISPLAY AGUA",
+"conf": "média",
+"pag": "18, 23, 26",
+"obs": "Planograma chama de “Display Água” (exposição à prova d'água).",
+"ok": false,
+"no_plano": true
+},
+"TENDA 3M": {
+"certo": "TENDA OPPO 3X3M",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"TECIDO T. 3X3M": {
+"certo": "TECIDO T. 3X3M",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"MESA EXPOSICAO": {
+"certo": "MESA EXPOSICAO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CASA BAHIA (WB)": {
+"certo": "CASA BAHIA (WB)",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"MAGALU(WB)": {
+"certo": "MAGALU(WB)",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"PO.FRIO (WB)": {
+"certo": "PO.FRIO (WB)",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"OPPO (WB)": {
+"certo": "OPPO (WB)",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"MICROFONE": {
+"certo": "MICROFONE",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"BOMBA ELETRICA": {
+"certo": "BOMBA ELETRICA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"BLUSAS AZUL CHAMPIONS": {
+"certo": "CAMISA CHAMPIONS",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"GARRAFA OPPO": {
+"certo": "GARRAFA OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"BOLSAS AZUL CHAMPIONS": {
+"certo": "BOLSA CHAMPIONS",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"MOCHILA": {
+"certo": "MOCHILA OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CHAVEIRO OPPO": {
+"certo": "CHAVEIRO OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"CARREGADOR PORTATIL": {
+"certo": "CARREGADOR PORTATIL",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAIXA RENO SERIES - VERDE": {
+"certo": "CAIXA RENO SERIES - VERDE",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"GARRAFA 1 ANO - OPPO": {
+"certo": "GARRAFA 1 ANO - OPPO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAIXA RENO SERIES": {
+"certo": "CAIXA RENO SERIES",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CANVAS - 1.6 (CAIXA DE LED)": {
+"certo": "CANVAS SUPERIOR 1.6M",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"CANVAS - 1.6 (BAIXO)": {
+"certo": "CANVAS INFERIOR 1.6M",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"CANVAS - 0.8 (CAIXA DE LED)": {
+"certo": "CANVAS SUPERIOR 0.8M",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"CANVAS - 0.8 (BAIXO)": {
+"certo": "CANVAS INFERIOR 0.8M",
+"conf": "alta",
+"pag": "17, 25, 27-29",
+"obs": "“Canvas Superior/Inferior” é o nome do planograma. “1200CM/1600CM/80CM” = mesa 1.2M/1.6M/0.8M.",
+"ok": false,
+"no_plano": true
+},
+"A4 - AMERICANAS / BLACK FRIDAY": {
+"certo": "A4 BLACK FRIDAY - AMERICANAS",
+"conf": "alta",
+"pag": "5",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"A4 - MAGALU / BLACK FRIDAY": {
+"certo": "A4 BLACK FRIDAY - MAGALU",
+"conf": "alta",
+"pag": "5",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"DISPLAY DE MESA - RENO 16 SERIES": {
+"certo": "DISPLAY RENO16 F ROXO FANTASIA",
+"conf": "média",
+"pag": "4, 6",
+"obs": "Mesma foto do display Roxo Fantasia; confira se em DF não é o Display Reno16 Series (NFC).",
+"ok": false,
+"no_plano": true
+},
+"TAMPA FRONTAL - RENO 16": {
+"certo": "AMOSTRA PROMOTOR RENO16 F - FRENTE",
+"conf": "alta",
+"pag": "6, 48",
+"obs": "Planograma pág. 48: a amostra do promotor tem 2 peças (frente com a ficha e a traseira que imita o celular).",
+"ok": false,
+"no_plano": true
+},
+"TAMPA TRASEIRA - RENO 16": {
+"certo": "AMOSTRA PROMOTOR RENO16 F - TRASEIRA",
+"conf": "média",
+"pag": "6, 48",
+"obs": "Confira se é a peça traseira da amostra Roxo Fantasia.",
+"ok": false,
+"no_plano": true
+},
+"TAG - BLACK FRIDAY": {
+"certo": "TAG BLACK FRIDAY OFERTA",
+"conf": "alta",
+"pag": "5, 6",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"TAG - A6": {
+"certo": "TAG A6",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"TAG - A6K": {
+"certo": "TAG A6K",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"TAG - A6X 4G": {
+"certo": "TAG A6X 4G",
+"conf": "alta",
+"pag": "10, 17, 25",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"TAG - RENO 16": {
+"certo": "TAG RENO16 SERIES",
+"conf": "alta",
+"pag": "10, 17",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"GARAFFAS OPPO": {
+"certo": "GARRAFA OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"KIT ANTIFRUTO": {
+"certo": "KIT ANTIFURTO",
+"conf": "alta",
+"pag": "—",
+"obs": "Corrige “ANTIFRUTO”.",
+"ok": false,
+"no_plano": false
+},
+"GARRAFAS OPPO": {
+"certo": "GARRAFA OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"WB (OPPO)": {
+"certo": "WB (OPPO)",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"FONE ENCO BUDS3 PRO": {
+"certo": "FONE ENCO BUDS3 PRO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"FONE ENCO CLIPS2": {
+"certo": "FONE ENCO CLIP2",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"AGENDAS PRETA COM LOGO OPPO": {
+"certo": "AGENDA OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"LUMINARIA RENO 16": {
+"certo": "LUMINOSO RENO16",
+"conf": "alta",
+"pag": "17, 18, 25",
+"obs": "Planograma: “Luminoso Reno16”. Se tiver tamanhos diferentes, manter “- GRANDE / - MEDIO / - PEQUENO” no fim.",
+"ok": false,
+"no_plano": true
+},
+"PECA DE REPOSICAO DE LUMINARIA RENO DE CHAO": {
+"certo": "PECA DE REPOSICAO DE LUMINARIA RENO DE CHAO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"DISPLAY NFC RENO 16": {
+"certo": "DISPLAY RENO16 SERIES (NFC)",
+"conf": "média",
+"pag": "4, 46, 47",
+"obs": "Display com cartões NFC da linha Reno16.",
+"ok": false,
+"no_plano": true
+},
+"TOTEM RENO 16": {
+"certo": "TOTEM RENO 16",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"SUPORTE PARA FONE DE OUVIDO": {
+"certo": "ALARME PARA FONES",
+"conf": "baixa",
+"pag": "21, 49, 50",
+"obs": "Diga se é a caixa de acrílico (DISPLAY ACRILICO) ou a base branca (BASE).",
+"ok": false,
+"no_plano": true
+},
+"MOCHILA OPPO": {
+"certo": "MOCHILA OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"KIT PRESENTE VERMELHO": {
+"certo": "CAIXA DE PRESENTE VERMELHA",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"LUMINARIA A4 COM LOGO OPPO": {
+"certo": "A4 LUMINOSO OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "Não aparece com esse nome no planograma; só padroniza.",
+"ok": false,
+"no_plano": false
+},
+"PORTA FLYER TRANSPARENTE": {
+"certo": "DISPLAY FLYER",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"LUMINARIA LOGO OPPO DE MESA": {
+"certo": "LUMINOSO OPPO",
+"conf": "alta",
+"pag": "14, 24, 31",
+"obs": "Planograma: “Luminoso OPPO” / “Display Luminoso OPPO”.",
+"ok": false,
+"no_plano": true
+},
+"KIT PRESENTE VERDE": {
+"certo": "CAIXA DE PRESENTE VERDE",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CAIXA DE SOM BRINDE": {
+"certo": "CAIXA DE SOM (BRINDE)",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"PECA DE REPOSICAO DE LUMINARIA RENO DE MESA": {
+"certo": "PECA DE REPOSICAO DE LUMINARIA RENO DE MESA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"ALARME DE SEGURANCA MAX": {
+"certo": "ALARME OPPO STRONG",
+"conf": "baixa",
+"pag": "19, 51, 52",
+"obs": "Confirme se é o alarme Strong. Em MA a foto é a caixa do alarme EASTOPS (防盗报警器).",
+"ok": false,
+"no_plano": true
+},
+"FONE ENCO CLIPS2V": {
+"certo": "FONE ENCO CLIP2",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"BLOWER 220V": {
+"certo": "MOTOR INFLAVEL 220V",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"BLOWER 110V": {
+"certo": "MOTOR INFLAVEL 110V",
+"conf": "média",
+"pag": "—",
+"obs": "Blower/ventilador do inflável.",
+"ok": false,
+"no_plano": false
+},
+"COLUNA INFLAVEL 110V": {
+"certo": "COLUNA INFLAVEL - 110V",
+"conf": "média",
+"pag": "—",
+"obs": "Coluna inflável verde OPPO (foto em DF).",
+"ok": false,
+"no_plano": false
+},
+"COLUNA INFLAVEL 220V": {
+"certo": "COLUNA INFLAVEL - 220V",
+"conf": "média",
+"pag": "—",
+"obs": "Coluna inflável verde OPPO (foto em DF).",
+"ok": false,
+"no_plano": false
+},
+"TENDA OPPO": {
+"certo": "TENDA OPPO 3X3M",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"BRINDE CAIXA DE SOM": {
+"certo": "CAIXA DE SOM (BRINDE)",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"KIT DISPLAY": {
+"certo": "DISPLAY KIT",
+"conf": "alta",
+"pag": "10, 14",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"FONE PROP": {
+"certo": "FONE PROP",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"DISPLAY UNITARIO": {
+"certo": "DISPLAY UNITARIO",
+"conf": "alta",
+"pag": "10, 14",
+"obs": "",
+"ok": true,
+"no_plano": true
+},
+"PECAS": {
+"certo": "PECAS",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"DESKTOP LUMINOSO (VARIADO)": {
+"certo": "LUMINOSO OPPO",
+"conf": "alta",
+"pag": "14, 24, 31",
+"obs": "Planograma: “Luminoso OPPO” / “Display Luminoso OPPO”.",
+"ok": false,
+"no_plano": true
+},
+"TORRE LUMINOSA OPPO": {
+"certo": "TORRE OPPO",
+"conf": "alta",
+"pag": "10, 14",
+"obs": "Planograma chama o pilar luminoso de “Torre OPPO”.",
+"ok": false,
+"no_plano": true
+},
+"TORRE INFLAVEL": {
+"certo": "COLUNA INFLAVEL",
+"conf": "média",
+"pag": "—",
+"obs": "Coluna inflável verde OPPO (foto em DF).",
+"ok": false,
+"no_plano": false
+},
+"KIT DISPLAY RENO 16 (CAIXA)": {
+"certo": "DISPLAY RENO16 SERIES (NFC)",
+"conf": "média",
+"pag": "4, 46, 47",
+"obs": "Display com cartões NFC da linha Reno16.",
+"ok": false,
+"no_plano": true
+},
+"DISPLAY RENO 16 (UN)": {
+"certo": "DISPLAY RENO16 SERIES (NFC)",
+"conf": "média",
+"pag": "4, 46, 47",
+"obs": "Display com cartões NFC da linha Reno16.",
+"ok": false,
+"no_plano": true
+},
+"CADEIRINHA DE SUPORTE VERDE (AMERICANAS)": {
+"certo": "SUPORTE DE CELULAR VERDE",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"ACRILICO DE PANFLETO": {
+"certo": "DISPLAY FLYER",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"PLACA OPPO VERDE LUMINOSA": {
+"certo": "PLACA OPPO VERDE LUMINOSA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"A4 ACRILICO": {
+"certo": "ACRILICO A4 OPPO",
+"conf": "alta",
+"pag": "14",
+"obs": "Planograma: “A4 OPPO” (o acrílico de mesa que segura o A4).",
+"ok": false,
+"no_plano": true
+},
+"KIT GIFT VERDE": {
+"certo": "CAIXA DE PRESENTE VERDE",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"ALARMES FONES": {
+"certo": "ALARME PARA FONES",
+"conf": "baixa",
+"pag": "21, 49, 50",
+"obs": "Diga se é a caixa de acrílico (DISPLAY ACRILICO) ou a base branca (BASE).",
+"ok": false,
+"no_plano": true
+},
+"FONTE CENTRAL DE ALARME": {
+"certo": "FONTE CENTRAL DE ALARME",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"ACRILICO DE PRECIFICACAO": {
+"certo": "ACRILICO DE PRECO",
+"conf": "média",
+"pag": "17, 25",
+"obs": "Se for de Casas Bahia/Ponto Frio é 85x115mm; Magalu é 85x105mm.",
+"ok": false,
+"no_plano": true
+},
+"0.7 M TABLE LIGHT OPPO 3.0": {
+"certo": "0.7 M TABLE LIGHT OPPO 3.0",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CABO DO ALARME": {
+"certo": "CABO DE ALARME",
+"conf": "alta",
+"pag": "49, 51",
+"obs": "",
+"ok": false,
+"no_plano": true
+},
+"GUARDA SOL OPPO": {
+"certo": "GUARDA-SOL OPPO",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"COLUNA INFLAVEL GRANDE": {
+"certo": "COLUNA INFLAVEL - GRANDE",
+"conf": "média",
+"pag": "—",
+"obs": "Coluna inflável verde OPPO (foto em DF).",
+"ok": false,
+"no_plano": false
+},
+"KAKA EM PE": {
+"certo": "DISPLAY CHAO KAKA",
+"conf": "média",
+"pag": "7",
+"obs": "Material antigo: pág. 7 manda remover comunicações com o Kaká.",
+"ok": false,
+"no_plano": true
+},
+"APOIO DO GUARDA SOL": {
+"certo": "BASE GUARDA-SOL",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"VENTILADORES 110V": {
+"certo": "MOTOR INFLAVEL 110V",
+"conf": "média",
+"pag": "—",
+"obs": "Blower/ventilador do inflável.",
+"ok": false,
+"no_plano": false
+},
+"VENTILADORES 220V": {
+"certo": "MOTOR INFLAVEL 220V",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"TENDA METALICA": {
+"certo": "TENDA METALICA",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"STAND KAKA": {
+"certo": "DISPLAY CHAO KAKA",
+"conf": "média",
+"pag": "7",
+"obs": "Material antigo: pág. 7 manda remover comunicações com o Kaká.",
+"ok": false,
+"no_plano": true
+},
+"STAND MARINA SENA": {
+"certo": "DISPLAY CHAO MARINA SENA",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CAIXA DE SOM (BRINDE)": {
+"certo": "CAIXA DE SOM (BRINDE)",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"MESA FONE DE OUVIDO ACRILICA": {
+"certo": "ALARME PARA FONES - DISPLAY ACRILICO",
+"conf": "média",
+"pag": "49",
+"obs": "Caixa de acrílico com alarme para fone (pág. 49). Pela foto em DF é essa peça.",
+"ok": false,
+"no_plano": true
+},
+"MESA FONE DE OUVIDO FIO": {
+"certo": "ALARME PARA FONES - BASE",
+"conf": "média",
+"pag": "50",
+"obs": "Base branca com alarme para fone (pág. 50). Pela foto em DF é essa peça.",
+"ok": false,
+"no_plano": true
+},
+"COLUNA INFLAVEIS": {
+"certo": "COLUNA INFLAVEL",
+"conf": "média",
+"pag": "—",
+"obs": "Coluna inflável verde OPPO (foto em DF).",
+"ok": false,
+"no_plano": false
+},
+"BASE ALARME": {
+"certo": "BASE DE ALARME",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"BASE NFC": {
+"certo": "DISPLAY RENO16 SERIES (NFC)",
+"conf": "média",
+"pag": "4, 46, 47",
+"obs": "Display com cartões NFC da linha Reno16.",
+"ok": false,
+"no_plano": true
+},
+"LOGO LETRA 14 PEQUENA": {
+"certo": "LUMINOSO RENO14 - PEQUENO",
+"conf": "média",
+"pag": "7",
+"obs": "Linha Reno14 é material antigo (pág. 7).",
+"ok": false,
+"no_plano": true
+},
+"LOGO LETRA 14 GRANDE": {
+"certo": "LUMINOSO RENO14 - GRANDE",
+"conf": "média",
+"pag": "7",
+"obs": "Linha Reno14 é material antigo (pág. 7).",
+"ok": false,
+"no_plano": true
+},
+"LOGO LETRA 16 PEQUENA": {
+"certo": "LUMINOSO RENO16 - PEQUENO",
+"conf": "alta",
+"pag": "17, 18, 25",
+"obs": "Planograma: “Luminoso Reno16”. Se tiver tamanhos diferentes, manter “- GRANDE / - MEDIO / - PEQUENO” no fim.",
+"ok": false,
+"no_plano": true
+},
+"LOGO LETRA 16 GRANDE": {
+"certo": "LUMINOSO RENO16 - GRANDE",
+"conf": "alta",
+"pag": "17, 18, 25",
+"obs": "Planograma: “Luminoso Reno16”. Se tiver tamanhos diferentes, manter “- GRANDE / - MEDIO / - PEQUENO” no fim.",
+"ok": false,
+"no_plano": true
+},
+"HUB MESA USB": {
+"certo": "HUB MESA USB",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"RENO 16 PEQUENO LED": {
+"certo": "LUMINOSO RENO16 - PEQUENO",
+"conf": "alta",
+"pag": "17, 18, 25",
+"obs": "Planograma: “Luminoso Reno16”. Se tiver tamanhos diferentes, manter “- GRANDE / - MEDIO / - PEQUENO” no fim.",
+"ok": false,
+"no_plano": true
+},
+"RENO 16 MEDIA LED": {
+"certo": "LUMINOSO RENO16 - MEDIO",
+"conf": "alta",
+"pag": "17, 18, 25",
+"obs": "Planograma: “Luminoso Reno16”. Se tiver tamanhos diferentes, manter “- GRANDE / - MEDIO / - PEQUENO” no fim.",
+"ok": false,
+"no_plano": true
+},
+"SUPORTE CELULAR QUIOSQUE": {
+"certo": "SUPORTE CELULAR QUIOSQUE",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"TESTEIRA PEQUENA": {
+"certo": "TESTEIRA OPPO INTERNA",
+"conf": "média",
+"pag": "31, 33",
+"obs": "Americanas: testeira interna (pequena) e externa (grande).",
+"ok": false,
+"no_plano": true
+},
+"BASE OPPO RENO": {
+"certo": "BASE OPPO RENO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"SOMBREIROS": {
+"certo": "GUARDA-SOL OPPO",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"BASE SOMBREIROS": {
+"certo": "BASE GUARDA-SOL",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CAIXA PRESENTE VERMELHO": {
+"certo": "CAIXA DE PRESENTE VERMELHA",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"BONES CHAMPIONS": {
+"certo": "BONE CHAMPIONS",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"JAQUETAS OPPO": {
+"certo": "JAQUETA OPPO",
+"conf": "média",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"MOCHILAS": {
+"certo": "MOCHILA OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CAMISA CHAMPIONS": {
+"certo": "CAMISA CHAMPIONS",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": true,
+"no_plano": false
+},
+"CAMISA COPA": {
+"certo": "CAMISA COPA",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAMISA RENO 14": {
+"certo": "CAMISA RENO 14",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CAMISA BASICA OPPO": {
+"certo": "CAMISA BASICA OPPO",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"CRACHAS": {
+"certo": "PORTA CRACHA",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CORDAO CRACHAS OPPO": {
+"certo": "CORDAO CRACHA OPPO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CORDAO CRACHAS RENO": {
+"certo": "CORDAO CRACHA RENO",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CARTAO FLASH": {
+"certo": "CARTAO FLASH",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"ENVELOPES A4": {
+"certo": "ENVELOPES A4",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+},
+"SUPORTE VERDE CELULAR": {
+"certo": "SUPORTE DE CELULAR VERDE",
+"conf": "alta",
+"pag": "—",
+"obs": "",
+"ok": false,
+"no_plano": false
+},
+"CANVAS RENO 16 1.6": {
+"certo": "CANVAS RENO 16 1.6",
+"conf": "—",
+"pag": "—",
+"obs": "Fora do planograma: só padronizei a escrita (maiúsculas, sem acento).",
+"ok": true,
+"no_plano": false
+}
+}

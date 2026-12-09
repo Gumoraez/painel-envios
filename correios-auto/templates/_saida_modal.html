@@ -1,0 +1,93 @@
+{# Painel (modal) de registrar saída. Precisa de: estoque_saida = {local: [itens com qtd > 0]}, saida_local, sugestoes, hoje #}
+{% if estoque_saida %}
+<dialog id="dlg-saida" class="dlg">
+  <form method="post" action="{{ url_for('saida_nova') }}" id="f-saida" onsubmit="return enviarSaida()">
+    <input type="hidden" name="voltar" value="{{ request.full_path }}">
+    <div class="dlg-cab"><b>Registrar saída<span class="zh">登记出库</span></b>
+      <button type="button" class="link" onclick="document.getElementById('dlg-saida').close()" style="font-size:20px">✕</button></div>
+
+    {% if estoque_saida | length > 1 %}
+    <label><small class="mut">Regional<span class="zh">分部</span></small>
+      <select name="local" required onchange="trocaLocal()"><option value="">Escolha… 请选择</option>
+        {% for l in estoque_saida %}<option {{ 'selected' if l == saida_local }}>{{ l }}</option>{% endfor %}</select></label>
+    {% else %}<input type="hidden" name="local" value="{{ estoque_saida | first }}">{% endif %}
+
+    <div class="dlg-grid">
+      <label><small class="mut">Como vai sair?<span class="zh">出库方式</span></small>
+        <input name="modalidade" required minlength="3" maxlength="80" list="sug-modo" placeholder="Ex.: levado em mãos, Correios, motoboy…">
+        <datalist id="sug-modo">{% for s in sugestoes %}<option value="{{ s }}">{% endfor %}</datalist></label>
+      <label><small class="mut">Para onde?<span class="zh">去向</span></small><input name="destino" required maxlength="120" placeholder="Loja, filial ou pessoa 门店/分部/人员"></label>
+      <label><small class="mut">Data de saída<span class="zh">出库日期</span></small><input type="date" name="data_envio" value="{{ hoje }}" max="{{ hoje }}"></label>
+      <label><small class="mut">Quem levou (opcional)<span class="zh">带走人（可选）</span></small><input name="responsavel" maxlength="80" placeholder="Nome 姓名"></label>
+      <label><small class="mut">Código de rastreio (se tiver)<span class="zh">物流单号（如有）</span></small><input name="rastreio" maxlength="40" placeholder="AB123456789BR"></label>
+      <label><small class="mut">Observação (opcional)<span class="zh">备注（可选）</span></small><input name="obs" maxlength="300"></label>
+    </div>
+
+    <div style="margin-top:14px"><b>Materiais<span class="zh">物料</span></b> <span class="mut" style="font-size:12px">digite o nome e escolha da lista 输入名称并从列表中选择</span></div>
+    <div id="linhas-saida"></div>
+    <button type="button" class="link" style="color:var(--pri);margin-top:6px" onclick="novaLinha()">+ adicionar material 添加物料</button>
+
+    <label class="chk" style="margin-top:12px"><input type="checkbox" name="ja_entregue" value="1"> Já foi entregue (ex.: retirado na hora) <span class="mut">已送达（如现场自取）</span></label>
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end">
+      <button type="button" class="btn sec" onclick="document.getElementById('dlg-saida').close()">Cancelar 取消</button>
+      <button>Registrar saída 登记出库</button></div>
+  </form>
+</dialog>
+{% for l, itens in estoque_saida.items() %}
+<datalist id="dl-{{ l }}">{% for it in itens %}<option value="{{ it.material }}" label="{{ it.zh }} · estoque 库存 {{ '%g' % it.qtd }}">{% endfor %}</datalist>
+{% endfor %}
+<style>
+  .dlg{border:0;border-radius:18px;padding:22px;width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 40px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .dlg::backdrop{background:rgba(10,30,20,.45)}
+  .dlg-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:16px}
+  .dlg label{display:block} .dlg input,.dlg select{width:100%;box-sizing:border-box}
+  .dlg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+  @media(max-width:640px){.dlg-grid{grid-template-columns:1fr}}
+  .ln-saida{display:grid;grid-template-columns:1fr 110px 32px;gap:8px;align-items:center;margin-top:8px}
+  .ln-saida .info{grid-column:1 / -1;font-size:12px;margin-top:-4px} .ln-saida .info.err{color:var(--err)}
+  .ln-saida input.err{border-color:var(--err)}
+</style>
+<script>
+const ESTOQUE_SAIDA = {{ estoque_saida | tojson }};
+function localSaida(){ return document.querySelector('#f-saida [name=local]').value; }
+function abrirSaida(){ const d = document.getElementById('dlg-saida'); if(!document.querySelector('#linhas-saida .ln-saida')) novaLinha(); trocaLocal(); d.showModal(); }
+function trocaLocal(){ document.querySelectorAll('#linhas-saida .mat').forEach(i => { i.setAttribute('list', 'dl-' + localSaida()); confereLinha(i); }); }
+function acha(nome){
+  const n = nome.trim().toLowerCase().replace(/\s+/g, ' ');
+  return (ESTOQUE_SAIDA[localSaida()] || []).find(it => it.material.toLowerCase().replace(/\s+/g, ' ') === n);
+}
+function novaLinha(){
+  const div = document.createElement('div'); div.className = 'ln-saida';
+  div.innerHTML = '<input class="mat" placeholder="Nome do material 物料名称" list="dl-' + localSaida() + '" oninput="confereLinha(this)" autocomplete="off">' +
+    '<input class="qtd" type="number" min="0" step="any" placeholder="Qtd 数量" oninput="confereLinha(this.previousElementSibling)">' +
+    '<button type="button" class="link" title="remover 删除" onclick="this.parentNode.remove()">✕</button><div class="info mut"></div>' +
+    '<input type="hidden" name="item"><input type="hidden" name="qtd">';
+  document.getElementById('linhas-saida').appendChild(div);
+  div.querySelector('.mat').focus();
+}
+function confereLinha(m){
+  const ln = m.parentNode, it = acha(m.value), q = Number(ln.querySelector('.qtd').value), info = ln.querySelector('.info');
+  info.className = 'info mut'; m.classList.remove('err'); ln.querySelector('.qtd').classList.remove('err');
+  if(!m.value.trim()){ info.textContent = ''; return; }
+  if(!it){ info.textContent = 'Material não encontrado no estoque — escolha um da lista 库存中找不到该物料，请从列表中选择'; info.className = 'info err'; m.classList.add('err'); return; }
+  info.textContent = (it.zh ? it.zh + ' · ' : '') + 'em estoque 库存: ' + it.qtd;
+  if(q > it.qtd){ info.textContent += ' — quantidade maior que o estoque 数量超过库存'; info.className = 'info err'; ln.querySelector('.qtd').classList.add('err'); }
+}
+function enviarSaida(){
+  if(!localSaida()){ alert('Escolha a regional. 请选择分部。'); return false; }
+  const linhas = [...document.querySelectorAll('#linhas-saida .ln-saida')].filter(l => l.querySelector('.mat').value.trim());
+  if(!linhas.length){ alert('Adicione pelo menos um material. 请至少添加一种物料。'); return false; }
+  const resumo = [];
+  for(const l of linhas){
+    const it = acha(l.querySelector('.mat').value), q = Number(l.querySelector('.qtd').value);
+    if(!it){ alert('Material não encontrado no estoque: ' + l.querySelector('.mat').value + '\n库存中找不到该物料'); return false; }
+    if(!(q > 0)){ alert('Coloque a quantidade de ' + it.material + '\n请填写数量'); return false; }
+    if(q > it.qtd){ alert(it.material + ': só tem ' + it.qtd + ' no estoque.\n库存不足'); return false; }
+    l.querySelector('[type=hidden][name=item]').value = it.chave; l.querySelector('[type=hidden][name=qtd]').value = q;
+    resumo.push('• ' + q + '× ' + it.material);
+  }
+  const b = document.querySelector('#f-saida button:not([type])'); b.disabled = true; b.textContent = 'Registrando… 登记中';
+  return true;
+}
+</script>
+{% endif %}

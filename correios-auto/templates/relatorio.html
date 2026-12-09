@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="titulo-pg">
+  <div><h1>Relatórios<span class="zh">报表</span></h1>
+    <p class="mut">Relatório mensal automático em Excel.<br>Excel 自动月报。</p></div>
+</div>
+{% if eh_admin %}
+<div class="card">
+  <b>Relatório mensal automático<span class="zh">自动月报</span></b>
+  <p class="mut" style="margin:6px 0 10px">Todo dia 1º o painel gera sozinho a planilha do mês anterior (resumo, envios e faturas) e salva em:<br>每月1日自动生成上个月的表格，保存在：<br><code>{{ pasta }}</code></p>
+  <form method="post" action="{{ url_for('rota_relatorio_mensal') }}" class="row" style="max-width:480px">
+    <label><small class="mut">Gerar agora o mês<span class="zh">立即生成月份</span></small><input type="month" name="mes" value="{{ mes_padrao }}"></label>
+    <button style="flex:0 0 auto;white-space:nowrap">Gerar planilha 生成表格</button>
+  </form>
+  {% if arquivos %}<div style="margin-top:12px">{% for f in arquivos %}
+    <div><a href="{{ url_for('baixar_relatorio_mensal', nome=f) }}">{{ f }}</a></div>{% endfor %}</div>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

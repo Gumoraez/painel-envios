@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<p><a href="{{ url_for('index') }}">← voltar 返回</a></p>
+<div class="card">
+  <h2 style="margin:0 0 4px">{{ e.codigo }}</h2>
+  <p style="margin:0"><span class="tag {{ 'ok' if e.entregue else 'info' }}">{{ e.status or 'Aguardando' }}{% set zs = e.status | zh_status %}{% if zs %}<span class="zh">{{ zs }}</span>{% endif %}</span>
+    <span class="mut">{{ e.local }} · {{ e.ultima_data | dt }}</span></p>
+  <div style="margin:10px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <a class="btn sec" style="padding:6px 12px;font-size:13px;text-decoration:none" href="{{ url_for('termo_pdf', codigo=e.codigo) }}" target="_blank">Termo de recebimento (PDF) 收货确认单</a>
+    {% if eh_admin %}<form method="post" action="{{ url_for('rota_remover', codigo=e.codigo) }}" style="margin-left:auto"
+          onsubmit="const b=this.querySelector('button'); if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Clique de novo para remover 再次点击确认删除';return false}">
+      <button class="link">Remover este envio do painel 从面板删除</button></form>{% endif %}
+  </div>
+</div>
+<div class="grid g2" style="grid-template-columns:1fr 1fr">
+  <div class="card">
+    <b>Dados do envio<span class="zh">包裹信息</span></b>
+    <form method="post" style="margin-top:10px"><fieldset style="border:0;padding:0;margin:0;display:grid;gap:14px" {% if not eh_admin %}disabled{% endif %}>
+      <div class="row">
+        <label><small class="mut">Loja<span class="zh">门店</span></small><input name="loja" value="{{ e.loja or '' }}"></label>
+      </div>
+      <div>
+        <small class="mut" style="font-weight:600">Itens deste envio<span class="zh">包裹内物品</span></small>
+        {% set its = itens_do_envio(e) %}
+        
+        <table class="itens" style="margin-top:6px">
+          <thead><tr><th style="width:70px">Qtd<span class="zh">数量</span></th><th>Item<span class="zh">物品</span></th><th style="width:130px">Valor (R$)<span class="zh">金额</span></th>{% if eh_admin %}<th style="width:30px"></th>{% endif %}</tr></thead>
+          <tbody id="itens">
+          {% for q, d, v in its %}
+            <tr><td><input name="item_q" value="{{ q or '' }}"></td><td><input name="item_d" value="{{ '' if 'cortado' in d else d }}" placeholder="{{ d if 'cortado' in d else '' }}"></td>
+                <td><input name="item_v" value="{{ ('%.2f' | format(v)).replace('.', ',') if v is not none else '' }}"></td>{% if eh_admin %}<td><button type="button" class="link" onclick="this.closest('tr').remove()">✕</button></td>{% endif %}</tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% if eh_admin %}<button type="button" class="btn sec" style="margin-top:8px;padding:6px 12px;font-size:13px" onclick="novoItem()">+ Adicionar item 添加物品</button>{% endif %}
+        {% if e.valor_declarado %}<div class="mut" style="font-size:12px;margin-top:6px">Valor declarado nos Correios 申报价值: {{ e.valor_declarado | float | brl }}</div>{% endif %}
+      </div>
+      <div class="row">
+        <label><small class="mut">Destinatário<span class="zh">收件人</span></small><input name="destinatario" value="{{ e.destinatario or '' }}"></label>
+        <label style="flex:0 0 120px"><small class="mut">UF<span class="zh">州</span></small><input name="uf_destino" maxlength="2" value="{{ e.uf_destino or '' }}"></label>
+      </div>
+      <div class="row">
+        <label><small class="mut">Cidade<span class="zh">城市</span></small><input name="cidade_destino" value="{{ e.cidade_destino or '' }}"></label>
+        <label><small class="mut">Serviço<span class="zh">服务</span></small><input name="servico" value="{{ e.servico or '' }}"></label>
+      </div>
+      {% if eh_admin %}<div class="row">
+        <label><small class="mut">Frete (R$)<span class="zh">运费</span></small><input name="valor_frete" value="{{ '%.2f' | format(e.valor_frete) | replace('.', ',') if e.valor_frete is not none else '' }}"></label>
+      </div>{% endif %}
+      <label><small class="mut">Observação<span class="zh">备注</span></small><textarea name="observacao" rows="2">{{ e.observacao or '' }}</textarea></label>
+      <div>{% if eh_admin %}<button>Salvar 保存</button>{% endif %}
+        <span class="mut" style="font-size:12px;margin-left:8px">Origem 来源: {{ e.origem or 'manual' }}{% if e.data_postagem %} · postado em 寄出于 {{ e.data_postagem | dt }}{% endif %}</span></div>
+    </fieldset></form>
+  </div>
+  <div class="card">
+    <b>Histórico<span class="zh">物流记录</span></b>
+    <table style="margin-top:8px">
+      <thead><tr><th>Data<span class="zh">日期</span></th><th>Evento<span class="zh">事件</span></th><th>Local<span class="zh">地点</span></th></tr></thead>
+      {% for ev in eventos %}
+        <tr><td style="white-space:nowrap">{{ ev.data | dt }}</td><td>{{ ev.descricao }}{% set zs = ev.descricao | zh_status %}{% if zs %}<div class="mut" style="font-size:12px">{{ zs }}</div>{% endif %}</td><td>{{ ev.local }}</td></tr>
+      {% else %}<tr><td colspan="3" class="mut">Sem eventos. 暂无记录。</td></tr>{% endfor %}
+    </table>
+    <p class="mut" style="font-size:12px">Atualizado em 更新于 {{ e.atualizado_em | dt }}</p>
+  </div>
+</div>
+<script>
+function novoItem(){ const tr=document.createElement('tr');
+  tr.innerHTML='<td><input name="item_q"></td><td><input name="item_d"></td><td><input name="item_v"></td><td><button type="button" class="link" onclick="this.closest('tr').remove()">✕</button></td>';
+  document.getElementById('itens').appendChild(tr); tr.querySelector('input').focus(); }
+</script>
+{% endblock %}

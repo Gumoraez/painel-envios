@@ -1,0 +1,150 @@
+﻿{% extends "base.html" %}
+{% block conteudo %}
+{% macro plano(p) %}{% if p and p.ok %}<div class="plano p-ok">{% if p.no_plano %}Nome no planograma 规范名称: <b>{{ p.certo }}</b> · já está certo 已规范{% else %}Não aparece no planograma: nome mantido 规范中没有此物料{% endif %}</div>
+{% elif p %}<div class="plano {{ {'alta': 'p-alta', 'média': 'p-media', 'baixa': 'p-baixa'}.get(p.conf, 'p-escrita') }}" title="{{ p.obs }}{% if p.pag and p.pag != '—' %} (planograma pág. {{ p.pag }}){% endif %}">Nome no planograma 规范名称: <b>{{ p.certo }}</b>{% if p.conf == 'baixa' %} · confirmar 待确认{% endif %}{% if p.obs and p.conf in ('média', 'baixa') %}<div class="plano-obs">{{ p.obs }}</div>{% endif %}</div>{% endif %}{% endmacro %}
+{% macro nome_local(l) %}{{ 'Matriz (SHATAN)' if l == 'MATRIZ' else l }}<span class="zh">{{ '总部' if l == 'MATRIZ' else '分部' }}</span>{% endmacro %}
+<div class="titulo-pg">
+  <div><h1>Estoque<span class="zh">库存</span></h1>
+    <p class="mut">Direto das planilhas do Feishu{% if atualizado %} · lido às {{ atualizado }}{% endif %} · atualiza sozinho a cada 5 min<br>直接读取飞书表格 · 每5分钟自动刷新</p></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    {% if entrada_ctx().locais %}<button type="button" onclick="abrirEntrada()">Registrar entrada 登记入库</button>{% endif %}
+    {% if locais | reject('equalto', 'MATRIZ') | list %}{% if estoque_saida %}<button type="button" onclick="abrirSaida()">Registrar saída 登记出库</button>{% endif %}
+    <a class="btn sec" style="text-decoration:none" href="{{ url_for('saidas', local=saida_local) }}#a-caminho">A caminho 运送中{% if a_caminho %} <span class="badge">{{ a_caminho }}</span>{% endif %}</a>{% endif %}
+    <a class="btn sec" href="?local={{ local }}&q={{ busca }}&atualizar=1&cat={{ cat }}">Atualizar agora 立即刷新</a></div>
+</div>
+
+{% if not locais %}
+<div class="card"><p class="mut">Nenhuma planilha de estoque liberada para o seu acesso. 你的权限下没有可查看的库存表。</p></div>
+{% else %}
+<div class="card">
+  <div class="row" style="justify-content:space-between;align-items:center">
+    <div class="tabs" style="flex:0 1 auto">
+      {% if eh_admin %}<a href="?local=geral&q={{ busca }}&cat={{ cat }}&nomes={{ '1' if so_nomes }}" class="{{ 'on' if eh_geral }}">Visão geral<span class="zh">总览</span></a>{% endif %}
+      {% for l in locais %}<a href="?local={{ l }}&q={{ busca }}&cat={{ cat }}&nomes={{ '1' if so_nomes }}" class="{{ 'on' if local == l }}">{{ nome_local(l) }}</a>{% endfor %}
+    </div>
+    <form class="filtros"><input type="hidden" name="local" value="{{ local }}">{% if so_nomes %}<input type="hidden" name="nomes" value="1">{% endif %}
+      <select name="cat" onchange="this.form.submit()">
+        <option value="">Todas as categorias 全部类别</option>
+        {% for k, nome in categorias %}<option value="{{ k }}" {{ 'selected' if cat == k }}>{{ nome }}</option>{% endfor %}
+        <option value="_sem" {{ 'selected' if cat == '_sem' }}>(sem categoria 无类别)</option>
+      </select>
+      <input name="q" value="{{ busca }}" placeholder="Buscar material ou 物料… 搜索物料"></form>
+  </div>
+  {% if fora_planograma or so_nomes %}<div class="plano-aviso">
+    <span><b>{{ fora_planograma }}</b> {{ 'material com nome' if fora_planograma == 1 else 'materiais com nome' }} fora do planograma (Nov/2026) · {{ fora_planograma }} 个物料名称不符合陈列规范</span>
+    <a href="?local={{ local }}&q={{ busca }}&cat={{ cat }}{{ '' if so_nomes else '&nomes=1' }}">{{ 'Mostrar todos 显示全部' if so_nomes else 'Ver só esses 只看这些' }}</a></div>{% endif %}
+  {% for l, e in erros.items() %}<div class="flash erro" style="margin-top:10px">{{ l }}: não consegui ler a planilha 无法读取表格 — {{ e }}</div>{% endfor %}
+
+  {% if eh_geral %}
+  <table style="margin-top:14px" class="est">
+    <thead><tr><th>Material<span class="zh">物料</span></th><th>Categoria<span class="zh">类别</span></th>
+      {% for l in locais %}<th class="n">{{ 'Matriz' if l == 'MATRIZ' else l }}<span class="zh">{{ '总部' if l == 'MATRIZ' else '分部' }}</span></th>{% endfor %}
+      <th class="n">Total<span class="zh">合计</span></th></tr></thead>
+    {% for g in geral %}
+    <tr><td><b>{{ g.material }}</b>{% if g.zh %}<div class="mut" style="font-size:12px">{{ g.zh }}</div>{% endif %}{{ plano(g.plano) }}</td>
+      <td class="mut" style="font-size:12px">{{ g.categoria }}</td>
+      {% for l in locais %}{% set q = g.por.get(l) %}
+      <td class="n {{ 'zero' if q is not none and q <= 0 }}">{{ ('%g' % q) if q is not none else '·' }}</td>{% endfor %}
+      <td class="n"><b>{{ '%g' % g.total }}</b></td></tr>
+    {% else %}<tr><td colspan="{{ locais | length + 3 }}" class="empty">Nenhum material encontrado. 没有找到物料。</td></tr>{% endfor %}
+  </table>
+  <p class="mut" style="font-size:12px">“·” = o material não está na planilha desse local 该地点表格中没有此物料 · vermelho = zerado ou negativo 红色 = 为零或负数</p>
+  {% else %}
+  {% set t = totais.get(local) %}
+  {% if t %}<p class="mut" style="margin:12px 0 0">{{ t[0] }} materiais na planilha · {{ t[1] }} com saldo 表格中共 {{ t[0] }} 种物料 · {{ t[1] }} 种有库存</p>{% endif %}
+  <table style="margin-top:10px" class="est">
+    <thead><tr><th class="foto-th">Foto<span class="zh">照片</span></th><th>Material<span class="zh">物料</span></th><th>Nome em chinês<span class="zh">中文名</span></th><th>Categoria<span class="zh">类别</span></th><th class="n">Quantidade<span class="zh">数量</span></th><th class="n">Valor unitário<span class="zh">单价</span></th></tr></thead>
+    {% for it in lista %}
+    <tr><td class="foto-cel">
+        {% if it.foto and (it.foto.token or it.foto.drive) %}{% set src = url_for('foto_produto_ver', local=local, token=it.foto.token or it.foto.drive) %}
+        <a href="{{ src }}" target="_blank" rel="noopener" class="foto-mini"><img src="{{ src }}?mini=1" alt="" loading="lazy"></a>
+        {% elif it.foto and it.foto.url %}<a href="{{ it.foto.url }}" target="_blank" rel="noopener" class="foto-mini foto-url">ver foto<br>查看</a>
+        {% else %}<span class="foto-mini vazio"></span>{% endif %}
+        <label class="foto-add" title="Foto do produto (opcional) 产品照片（可选）">{{ 'trocar 更换' if it.foto else '+ foto 添加' }}
+          <input type="file" accept="image/*" hidden data-chave="{{ it.chave }}" onchange="enviarFotoProd(this)"></label></td>
+      <td class="nome-cel"><b class="nome-atual">{{ it.material }}</b>{{ plano(it.plano) }}
+        {% if eh_admin %}<div class="nome-acoes" data-chave="{{ it.chave }}">
+          {% if it.plano and not it.plano.ok %}<button type="button" class="link" onclick="renomear(this, {{ it.plano.certo | tojson | forceescape }})">usar este nome 采用</button> · {% endif %}
+          <button type="button" class="link" onclick="editarNome(this)">editar nome 修改名称</button>
+          <span class="nome-edit" hidden><input maxlength="120" value="{{ it.plano.certo if it.plano and not it.plano.ok else it.material }}">
+            <button type="button" onclick="renomear(this, this.previousElementSibling.value)">Salvar 保存</button>
+            <button type="button" class="btn sec" onclick="fecharNome(this)">Cancelar 取消</button></span>
+          <span class="nome-msg"></span></div>{% endif %}</td><td>{{ it.zh }}</td><td class="mut" style="font-size:12px">{{ it.categoria }}</td>
+      <td class="n {{ 'zero' if it.qtd is not none and it.qtd <= 0 }}"><b>{{ ('%g' % it.qtd) if it.qtd is not none else '—' }}</b></td>
+      <td class="n">{% if it.valor is not none %}{{ it.valor | brl }}{% if it.valor_matriz %}<div class="mut" style="font-size:11px">valor da Matriz 总部单价</div>{% endif %}{% else %}<span class="mut">—</span>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="6" class="empty">Nenhum material encontrado. 没有找到物料。</td></tr>{% endfor %}
+  </table>
+  {% endif %}
+</div>
+{% endif %}
+<style>
+  .est td.n,.est th.n{text-align:right;white-space:nowrap} .est td.zero{color:var(--err);background:var(--errbg)}
+  .tabs a .zh{font-size:11px}
+  .filtros{display:flex;gap:8px;flex:0 1 560px} .filtros select{flex:0 0 200px} .filtros input{flex:1}
+  @media(max-width:700px){.filtros{flex-wrap:wrap}.filtros select{flex:1 1 100%}}
+  .plano{font-size:11.5px;margin-top:3px;line-height:1.35;color:var(--mut,#64748b)} .plano b{font-weight:700}
+  .plano.p-ok{color:var(--mut,#64748b)} .plano-obs{font-size:11px;color:var(--mut,#64748b);margin-top:1px}
+  .plano.p-alta b{color:var(--pri)} .plano.p-media b{color:#b7791f} .plano.p-baixa b{color:var(--err)}
+  .plano-aviso{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--warnbg,#fff7e6);font-size:13px}
+  .plano-aviso a{color:var(--pri);font-weight:600;white-space:nowrap}
+  .nome-acoes{margin-top:4px;font-size:11.5px} .nome-acoes .link{color:var(--pri);font-size:11.5px;padding:0}
+  .nome-edit{display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap} .nome-edit[hidden]{display:none}
+  .nome-edit input{flex:1 1 260px;min-width:0;padding:6px 8px;font-size:13px;text-transform:uppercase}
+  .nome-edit button{padding:6px 10px;font-size:12px} .nome-msg{display:block;margin-top:3px} .nome-msg.err{color:var(--err)}
+  .est td{vertical-align:middle} .foto-th{width:76px} .foto-cel{width:76px;text-align:center;vertical-align:middle}
+  .foto-mini{display:block;width:52px;height:52px;margin:0 auto;border-radius:10px;overflow:hidden;border:1px solid var(--bd,#e3ebe7);background:var(--bg2,#f4f7f5)}
+  .foto-mini img{width:100%;height:100%;object-fit:cover;display:block}
+  .foto-mini.vazio{border-style:dashed}
+  .foto-url{font-size:11px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:var(--pri)}
+  .foto-add{display:block;margin-top:4px;font-size:11px;color:var(--pri);cursor:pointer;white-space:nowrap}
+  .foto-add:hover{text-decoration:underline} .foto-add.env{color:var(--mut,#64748b);pointer-events:none} .foto-add.err{color:var(--err)}
+</style>
+<script>
+// foto do produto (opcional): reduz no aparelho (até 1600 px, JPG) e manda para a coluna de foto da planilha
+function reduzirFoto(file){
+  return new Promise(ok => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => ok(b ? new File([b], 'foto.jpg', {type: 'image/jpeg'}) : file), 'image/jpeg', 0.82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); ok(file); };
+    img.src = url;
+  });
+}
+// trocar o nome do material: o painel troca na planilha (entrada + saída), confere a quantidade e as fotos
+function editarNome(b){ const a = b.closest('.nome-acoes'); a.querySelector('.nome-edit').hidden = false; a.querySelector('.nome-edit input').focus(); }
+function fecharNome(b){ b.closest('.nome-edit').hidden = true; }
+async function renomear(b, novo){
+  const a = b.closest('.nome-acoes'), msg = a.querySelector('.nome-msg');
+  novo = (novo || '').trim().toUpperCase();
+  if(novo.length < 2){ msg.className = 'nome-msg err'; msg.textContent = 'Digite o nome novo. 请输入新名称'; return; }
+  a.querySelectorAll('button').forEach(x => x.disabled = true);
+  msg.className = 'nome-msg mut'; msg.textContent = 'Trocando na planilha (entrada e saída)… 正在更新表格';
+  const fd = new FormData(); fd.append('local', {{ local | tojson }}); fd.append('chave', a.dataset.chave); fd.append('novo', novo);
+  let r = {};
+  try { r = await (await fetch({{ url_for('renomear_material') | tojson }}, {method: 'POST', body: fd})).json(); }
+  catch(e){ r = {erro: 'Sem conexão. Tente de novo.'}; }
+  if(r.ok){ location.reload(); return; }
+  a.querySelectorAll('button').forEach(x => x.disabled = false);
+  msg.className = 'nome-msg err'; msg.textContent = (r.erro || 'Não deu certo') + ' 更新失败';
+}
+async function enviarFotoProd(inp){
+  const f = inp.files[0], lb = inp.parentNode, txt = lb.firstChild;
+  if(!f) return;
+  lb.className = 'foto-add env'; txt.textContent = 'enviando… 上传中';
+  const fd = new FormData();
+  fd.append('local', {{ local | tojson }}); fd.append('chave', inp.dataset.chave); fd.append('foto', await reduzirFoto(f));
+  let r = {};
+  try { r = await (await fetch({{ url_for('foto_produto_enviar') | tojson }}, {method: 'POST', body: fd})).json(); }
+  catch(e){ r = {erro: 'Sem conexão. Tente de novo.'}; }
+  inp.value = '';
+  if(r.ok){ location.reload(); return; }
+  lb.className = 'foto-add err'; txt.textContent = (r.erro || 'Não deu certo') + ' 上传失败';
+}
+</script>
+{% include "_saida_modal.html" %}
+{% include "_entrada_modal.html" %}
+{% endblock %}

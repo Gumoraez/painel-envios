@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block conteudo %}
+{% macro nome_local(l) %}{{ 'Matriz (SHATAN)' if l == 'MATRIZ' else l }}{% endmacro %}
+<div class="titulo-pg">
+  <div><h1>Inventário<span class="zh">盘点</span></h1>
+    <p class="mut">Conte o que tem na prateleira e compare com a planilha. As diferenças só são ajustadas depois da aprovação.<br>清点货架上的实物并与表格对比，差异经审批后才会调整。</p></div>
+</div>
+
+<div class="card">
+  <div class="cab"><b>Iniciar contagem<span class="zh">开始盘点</span></b></div>
+  {% if locais %}
+  <form method="post" action="{{ url_for('inventario_novo') }}" class="row" style="max-width:520px">
+    <label><small class="mut">Local<span class="zh">地点</span></small>
+      <select name="local">{% for l in locais %}<option value="{{ l }}" {{ 'disabled' if l in ocupados }}>{{ nome_local(l) }}{{ ' — já em andamento 进行中' if l in ocupados }}</option>{% endfor %}</select></label>
+    <button style="flex:0 0 auto;white-space:nowrap">Começar 开始</button>
+  </form>
+  <p class="mut" style="font-size:12px;margin-bottom:0">A contagem é “às cegas”: a lista mostra os materiais da planilha, mas não a quantidade, para quem conta digitar só o que vê.<br>盲盘：只显示表格中的物料，不显示数量，清点人只填写看到的实物数量。</p>
+  {% else %}<p class="mut">Nenhum local liberado para o seu acesso. 你的权限下没有可盘点的地点。</p>{% endif %}
+</div>
+
+<div class="card" style="margin-top:16px">
+  <div class="cab"><b>Em andamento<span class="zh">进行中</span></b></div>
+  {% for v in abertos %}
+  {% set cont = v.itens | selectattr('contado', 'ne', none) | list | length %}
+  <a class="inv" href="{{ url_for('inventario_ver', inv_id=v.id) }}">
+    <div><b>#{{ v.id }} · {{ nome_local(v.local) }}</b>
+      <span class="tag {{ 'warn' if v.status == 'enviado' else 'info' }}">{{ status_inv[v.status] }}</span>
+      <div class="mut" style="font-size:12px">iniciada por 发起人 {{ v.criado_por }} em {{ v.criado_em | dt }} · {{ cont }}/{{ v.itens | length }} contados 已清点
+        {% if v.status == 'enviado' %} · enviada por 提交人 {{ v.enviado_por }}{% endif %}</div></div>
+    <span class="btn">{{ ('Revisar 审核 →' if eh_admin else 'Ver 查看 →') if v.status == 'enviado' else 'Continuar 继续 →' }}</span>
+  </a>
+  {% else %}<p class="mut" style="text-align:center;padding:14px">Nenhuma contagem em andamento. 没有进行中的盘点。</p>{% endfor %}
+</div>
+
+{% if historico %}
+<div class="card" style="margin-top:16px">
+  <div class="cab"><b>Histórico<span class="zh">记录</span></b></div>
+  <table>
+    <thead><tr><th>#</th><th>Local<span class="zh">地点</span></th><th>Situação<span class="zh">状态</span></th><th>Diferenças<span class="zh">差异</span></th><th>Ajustados<span class="zh">已调整</span></th><th>Descartes<span class="zh">报废</span></th><th>Contado por<span class="zh">清点人</span></th><th>Decidido por<span class="zh">审批人</span></th></tr></thead>
+    {% for v in historico %}
+    <tr><td><a href="{{ url_for('inventario_ver', inv_id=v.id) }}">#{{ v.id }}</a></td><td>{{ nome_local(v.local) }}</td>
+      <td><span class="tag {{ 'ok' if v.status == 'aprovado' else 'warn' }}">{{ status_inv[v.status] }}</span></td>
+      <td>{{ v.itens | selectattr('dif') | list | length }}</td><td>{{ v.itens | selectattr('ajustado') | list | length }}</td><td>{{ v.itens | selectattr('descartado') | list | length }}</td>
+      <td>{{ v.enviado_por }}<div class="mut" style="font-size:12px">{{ v.enviado_em | dt }}</div></td>
+      <td>{{ v.decidido_por }}<div class="mut" style="font-size:12px">{{ v.decidido_em | dt }}</div></td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+<style>
+  .inv{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--bd,#e3ebe7);border-radius:12px;padding:12px 14px;margin-top:10px;color:inherit;text-decoration:none}
+  .inv:hover{background:#f7faf8} .inv .btn{white-space:nowrap}
+</style>
+{% endblock %}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar 登录 · Painel de Envios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;font:14px/1.5 Inter,system-ui,sans-serif;color:#0f1f18;
+       background:radial-gradient(1200px 600px at 10% -10%,#00a86b55,transparent 60%),radial-gradient(900px 500px at 110% 110%,#007a5255,transparent 60%),#0b3d2c}
+  .box{width:100%;max-width:400px;background:#fff;border-radius:22px;padding:34px 30px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .logo{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,#007a52,#00a86b);display:grid;place-items:center;font-size:26px;margin-bottom:16px}
+  h1{margin:0 0 4px;font-size:22px;font-weight:800;letter-spacing:-.02em} p{margin:0 0 22px;color:#64748b}
+  label{display:block;font-weight:600;font-size:12px;margin:12px 0 4px;color:#334155}
+  input,select{font:inherit;width:100%;padding:11px 13px;border:1px solid #dfe7e2;border-radius:11px;background:#fff}
+  .alt{margin-top:16px;text-align:center;font-size:13px;color:#64748b} .alt a{color:#007a52;font-weight:700;text-decoration:none}
+  input:focus{outline:none;border-color:#00a86b;box-shadow:0 0 0 3px rgba(0,168,107,.18)}
+  button{margin-top:20px;width:100%;font:inherit;font-weight:700;padding:12px;border:0;border-radius:11px;color:#fff;cursor:pointer;
+         background:linear-gradient(90deg,#007a52,#00a86b);box-shadow:0 6px 18px rgba(0,122,82,.35)}
+  button:hover{filter:brightness(1.07)}
+  .zh{font-size:.86em;opacity:.75;margin-left:4px;font-weight:500} .zh-l{opacity:.85;margin-top:2px}
+  .flash{padding:10px 12px;border-radius:10px;margin-bottom:12px;font-size:13px} .erro{background:#fde8e8;color:#c0262d} .ok{background:#dcf5e8;color:#0f7a4c}
+</style>
+</head>
+<body>
+<form class="box" method="post">
+  <div class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></div>
+  {% if codigo_etapa %}
+    <h1>Entrar com código<span class="zh">验证码登录</span></h1><p>{% if codigo_etapa == 1 %}Digite o seu e-mail. Vamos mandar um código de 6 números.<br>输入邮箱，我们会发送 6 位验证码。{% else %}Digite o código que chegou no seu e-mail ({{ email }}).<br>请输入邮箱收到的验证码。{% endif %}</p>
+  {% elif esqueci %}
+    <h1>Esqueci a senha<span class="zh">忘记密码</span></h1><p>Informe o seu e-mail. O administrador vai te mandar um link para criar uma senha nova.<br>请输入邮箱，管理员会发给你设置新密码的链接。</p>
+  {% elif redefinir %}
+    <h1>Senha nova<span class="zh">新密码</span></h1><p>Olá, {{ nome }}! Crie a sua senha nova.<br>你好，请设置新密码。</p>
+  {% elif cadastro %}
+    <h1>Criar conta<span class="zh">注册账号</span></h1><p>Preencha seus dados. O acesso é liberado depois que o administrador aprovar.<br>请填写信息，管理员批准后即可登录。</p>
+  {% elif primeiro %}
+    <h1>Criar administrador<span class="zh">创建管理员</span></h1><p>Primeiro acesso: crie o seu usuário de admin. Só você poderá criar os outros usuários.<br>首次使用：请创建管理员账号，之后由你创建其他用户。</p>
+  {% else %}
+    <h1>Painel de Envios<span class="zh">物流面板</span></h1><p>Entre com seu e-mail (ou usuário) e senha.<br>请输入邮箱（或用户名）和密码登录。</p>
+  {% endif %}
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}{% set zm = msg | zh_msg %}{% if zm %}<div class="zh-l">{{ zm }}</div>{% endif %}</div>{% endfor %}
+  {% if codigo_etapa == 1 %}
+  <label>E-mail<span class="zh">邮箱</span></label><input name="email" type="email" required autofocus autocomplete="email">
+  <button>Mandar código 发送验证码</button>
+  <div class="alt"><a href="{{ url_for('usuarios.login') }}">← Entrar com senha 用密码登录</a></div>
+  {% elif codigo_etapa == 2 %}
+  <input type="hidden" name="email" value="{{ email }}">
+  <label>Código<span class="zh">验证码</span></label><input name="codigo" required autofocus inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9 ]{6,7}" style="font-size:24px;letter-spacing:6px;text-align:center">
+  <button>Entrar 登录</button>
+  <div class="alt"><button type="button" onclick="this.form.codigo.removeAttribute('required');this.form.codigo.value='';this.form.submit()" style="all:unset;color:#007a52;font-weight:700;cursor:pointer">Mandar outro código 重新发送</button> · <a href="{{ url_for('usuarios.login') }}">Entrar com senha 用密码登录</a></div>
+  {% elif esqueci %}
+  <label>E-mail ou usuário<span class="zh">邮箱或用户名</span></label><input name="email" required autofocus autocomplete="username">
+  <button>Pedir senha nova 申请新密码</button>
+  <div class="alt"><a href="{{ url_for('usuarios.login') }}">← Voltar para o login 返回登录</a></div>
+  {% elif redefinir %}
+  <label>Senha nova<span class="zh">新密码</span> <small style="font-weight:400;color:#64748b">(mín. 8 至少8位)</small></label><input name="senha" type="password" required minlength="8" autofocus autocomplete="new-password">
+  <label>Confirmar senha<span class="zh">确认密码</span></label><input name="senha2" type="password" required minlength="8" autocomplete="new-password" oninput="this.setCustomValidity(this.value!==this.form.senha.value?'As senhas não são iguais 两次密码不一致':'')">
+  <button>Salvar senha nova 保存新密码</button>
+  {% elif cadastro %}
+  <label>Nome completo<span class="zh">姓名</span></label><input name="nome" required minlength="3" maxlength="80" value="{{ form.nome }}" autofocus autocomplete="name">
+  <label>E-mail<span class="zh">邮箱</span></label><input name="email" type="email" required maxlength="120" value="{{ form.email }}" autocomplete="email">
+  <label>Região<span class="zh">区域</span></label><select name="regiao" required><option value="">Escolha… 请选择</option>{% for r in regioes %}<option {{ 'selected' if form.regiao == r }}>{{ r }}</option>{% endfor %}</select>
+  <label>Senha<span class="zh">密码</span> <small style="font-weight:400;color:#64748b">(mín. 8 至少8位)</small></label><input name="senha" type="password" required minlength="8" autocomplete="new-password">
+  <label>Confirmar senha<span class="zh">确认密码</span></label><input name="senha2" type="password" required minlength="8" autocomplete="new-password" oninput="this.setCustomValidity(this.value!==this.form.senha.value?'As senhas não são iguais 两次密码不一致':'')">
+  <button>Criar conta 注册</button>
+  <div class="alt">Já tem conta? 已有账号？ <a href="{{ url_for('usuarios.login') }}">Entrar 登录</a></div>
+  {% else %}
+  {% if primeiro %}<label>Seu nome<span class="zh">姓名</span></label><input name="nome" autocomplete="name">{% endif %}
+  <label>{{ 'Usuário' if primeiro else 'E-mail ou usuário' }}<span class="zh">{{ '用户名' if primeiro else '邮箱或用户名' }}</span></label><input name="usuario" required autofocus autocomplete="username">
+  <label>Senha<span class="zh">密码</span></label><input name="senha" type="password" required autocomplete="{{ 'new-password' if primeiro else 'current-password' }}" {% if primeiro %}minlength="8"{% endif %}>
+  {% if primeiro %}<label>Repita a senha<span class="zh">再次输入密码</span></label><input name="senha2" type="password" required minlength="8" autocomplete="new-password">{% endif %}
+  <button>{{ 'Criar e continuar 创建并继续' if primeiro else 'Entrar 登录' }}</button>
+  {% if not primeiro %}<div class="alt"><a href="{{ url_for('usuarios.esqueci') }}">Esqueci a senha 忘记密码</a>{% if email_ligado %} · <a href="{{ url_for('usuarios.entrar_codigo') }}">Entrar com código por e-mail 邮箱验证码登录</a>{% endif %}</div><div class="alt" style="margin-top:8px">Não tem conta? 没有账号？ <a href="{{ url_for('usuarios.cadastro') }}">Criar conta 注册</a></div>{% endif %}
+  {% endif %}
+</form>
+</body>
+</html>

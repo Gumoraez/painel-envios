@@ -1,0 +1,26 @@
+# ===== segredos: NUNCA sobem =====
+.env
+**/.env
+*.pem
+*.pub
+*.key
+.claude/
+**/.claude/
+
+# ===== dados do painel (ficam só no PC / backup) =====
+*.db
+*.db-journal
+*.restaurar
+Backups do painel/
+Relatorios mensais/
+correios-auto/fotos_produtos/
+correios-auto/fotos_recebimento/
+correios-auto/notas_xml/
+correios-auto/backup_renomear/
+correios-auto/backups/
+
+# ===== arquivos gerados =====
+__pycache__/
+*.log
+ENDERECO DO SITE.txt
+ORACLE - criar servidor (passo a passo).txt
